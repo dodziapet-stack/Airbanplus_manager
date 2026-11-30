@@ -948,9 +948,12 @@ function renderCatalogue(v){
 }
 let cataloguePdfDraft=[];
 let cataloguePdfName='';
+let cataloguePdfReviewPage=0;
+const CATALOGUE_PDF_BATCH_SIZE=10;
+const CATALOGUE_PDF_REVIEW_SIZE=10;
 async function requestCataloguePdfUpload(){
  cataloguePdfDraft=[];cataloguePdfName='';
- openDocumentDetail('Import shoe catalogue PDF',`<div class="document-detail-section"><p>Select your catalogue PDF from this device. AIRBANPLUS will prepare one design from each page. Text-based names and prices are detected where possible; you can correct every entry before saving.</p><label class="field full"><strong>Choose catalogue PDF</strong><input id="cataloguePdfFile" type="file" accept="application/pdf,.pdf" onchange="processCataloguePdf(this.files[0])"></label><div id="cataloguePdfStatus" class="notice">Your existing Catalog will not be changed until you confirm the import.</div><div id="cataloguePdfReview"></div></div>`);
+ openDocumentDetail('Import shoe catalogue PDF',`<div class="document-detail-section"><p>Select your catalogue PDF once. AIRBANPLUS can process up to 200 pages in small batches, then let you review the designs 10 at a time before importing. Text-based names and prices are detected where possible; scanned pages may need manual details.</p><label class="field full"><strong>Choose catalogue PDF</strong><input id="cataloguePdfFile" type="file" accept="application/pdf,.pdf" onchange="processCataloguePdf(this.files[0])"></label><div id="cataloguePdfStatus" class="notice">Your existing Catalog will not be changed until you confirm the import.</div><div id="cataloguePdfReview"></div></div>`);
 }
 async function loadCataloguePdfEngine(){
  if(window.pdfjsLib)return window.pdfjsLib;
@@ -976,28 +979,50 @@ function guessCataloguePrice(text){
 async function processCataloguePdf(file){
  const status=$('#cataloguePdfStatus'),review=$('#cataloguePdfReview');if(!file)return;
  if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf')){status.textContent='Please choose a PDF file.';return;}
- if(file.size>35*1024*1024){status.textContent='This PDF is larger than 35 MB. Please use a smaller or compressed copy.';return;}
+ if(file.size>100*1024*1024){status.textContent='This PDF is larger than 100 MB. Please use a compressed copy smaller than 100 MB.';return;}
  status.textContent='Loading PDF tools and reading your catalogue…';review.innerHTML='';
  try{
   const pdfjs=await loadCataloguePdfEngine();cataloguePdfName=file.name;
-  const pdf=await pdfjs.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
-  if(pdf.numPages>30)throw new Error('This importer currently supports up to 30 pages at a time. Split the PDF into smaller parts.');
-  cataloguePdfDraft=[];
-  for(let n=1;n<=pdf.numPages;n++){
-   status.textContent=`Preparing page ${n} of ${pdf.numPages}…`;
-   const page=await pdf.getPage(n),viewport=page.getViewport({scale:Math.min(1.25,900/page.getViewport({scale:1}).width)});
-   const canvas=document.createElement('canvas');canvas.width=Math.round(viewport.width);canvas.height=Math.round(viewport.height);
-   await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;
-   const imageData=canvas.toDataURL('image/jpeg',.58);canvas.width=canvas.height=1;
-   const textContent=await page.getTextContent();const pageText=textContent.items.map(x=>x.str+(x.hasEOL?'\n':' ')).join('').replace(/[ \t]+/g,' ').replace(/\n{2,}/g,'\n').trim();
-   cataloguePdfDraft.push({page:n,imageData,name:guessCatalogueName(pageText,n),price:guessCataloguePrice(pageText),category:'Shoes',material:'',selected:true,sourceText:pageText});
+  const pdf=await pdfjs.getDocument({data:new Uint8Array(await file.arrayBuffer()),maxImageSize:16000000}).promise;
+  if(pdf.numPages>200)throw new Error(`This importer supports up to 200 pages per PDF. Your file has ${pdf.numPages} pages.`);
+  cataloguePdfDraft=[];cataloguePdfReviewPage=0;
+  for(let batchStart=1;batchStart<=pdf.numPages;batchStart+=CATALOGUE_PDF_BATCH_SIZE){
+   const batchEnd=Math.min(pdf.numPages,batchStart+CATALOGUE_PDF_BATCH_SIZE-1);
+   status.textContent=`Preparing pages ${batchStart}–${batchEnd} of ${pdf.numPages}…`;
+   for(let n=batchStart;n<=batchEnd;n++){
+    let page=null,canvas=null;
+    try{
+     page=await pdf.getPage(n);
+     const baseViewport=page.getViewport({scale:1});
+     const scale=Math.min(1.15,820/baseViewport.width,1100/baseViewport.height);
+     const viewport=page.getViewport({scale});
+     canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(viewport.width));canvas.height=Math.max(1,Math.round(viewport.height));
+     const ctx=canvas.getContext('2d',{alpha:false});
+     await page.render({canvasContext:ctx,viewport}).promise;
+     const imageData=canvas.toDataURL('image/jpeg',.52);
+     const textContent=await page.getTextContent();
+     const pageText=textContent.items.map(x=>x.str+(x.hasEOL?'\n':' ')).join('').replace(/[ \t]+/g,' ').replace(/\n{2,}/g,'\n').trim();
+     cataloguePdfDraft.push({page:n,imageData,name:guessCatalogueName(pageText,n),price:guessCataloguePrice(pageText),category:'Shoes',material:'',selected:true,sourceText:pageText});
+    }finally{
+     if(canvas){canvas.width=1;canvas.height=1;canvas=null;}
+     if(page){page.cleanup();page=null;}
+    }
+   }
+   status.textContent=`Prepared ${batchEnd} of ${pdf.numPages} pages. Working in batches of ${CATALOGUE_PDF_BATCH_SIZE} to reduce memory use…`;
+   await new Promise(resolve=>setTimeout(resolve,0));
   }
-  renderCataloguePdfReview();status.textContent=`${pdf.numPages} page${pdf.numPages===1?'':'s'} prepared from ${file.name}. Review names and prices, then import the selected designs.`;
+  await pdf.destroy();
+  renderCataloguePdfReview();
+  status.textContent=`All ${cataloguePdfDraft.length} pages prepared from ${file.name}. Review the designs 10 at a time, then import the selected designs.`;
  }catch(err){console.error(err);status.textContent=err.message||'Could not read this PDF. Please try another PDF.';}
 }
 function renderCataloguePdfReview(){
  const host=$('#cataloguePdfReview');if(!host)return;
- host.innerHTML=`<div class="catalogue-pdf-tools"><strong>${cataloguePdfDraft.length} designs prepared</strong><button class="btn" type="button" onclick="toggleAllCataloguePdf(true)">Select all</button><button class="btn" type="button" onclick="toggleAllCataloguePdf(false)">Clear selection</button></div><div class="catalogue-pdf-pages">${cataloguePdfDraft.map((d,i)=>`<article class="catalogue-pdf-page"><label class="catalogue-pdf-select"><input type="checkbox" ${d.selected?'checked':''} onchange="cataloguePdfDraft[${i}].selected=this.checked"> Import page ${d.page}</label><img src="${d.imageData}" alt="Catalogue page ${d.page}"><label>Design name<input value="${esc(d.name)}" oninput="cataloguePdfDraft[${i}].name=this.value"></label><label>Category<select onchange="cataloguePdfDraft[${i}].category=this.value">${['Shoes','Formal','Casual','Boots','Loafers','Sandals','Slippers','Traditional','Other'].map(c=>`<option ${d.category===c?'selected':''}>${c}</option>`).join('')}</select></label><label>Material<input value="${esc(d.material)}" placeholder="Enter if known" oninput="cataloguePdfDraft[${i}].material=this.value"></label><label>Suggested price (GH₵)<input type="number" min="0" step="0.01" value="${d.price||''}" oninput="cataloguePdfDraft[${i}].price=this.value"></label>${d.sourceText?`<details><summary>Extracted PDF text</summary><small>${esc(d.sourceText.slice(0,700))}</small></details>`:'<small class="mini">No selectable text found on this page. Name and price need manual review.</small>'}</article>`).join('')}</div><div class="document-detail-actions"><button class="btn primary" type="button" onclick="confirmCataloguePdfImport()">Import selected designs</button></div>`;
+ const totalPages=Math.max(1,Math.ceil(cataloguePdfDraft.length/CATALOGUE_PDF_REVIEW_SIZE));
+ cataloguePdfReviewPage=Math.max(0,Math.min(cataloguePdfReviewPage,totalPages-1));
+ const start=cataloguePdfReviewPage*CATALOGUE_PDF_REVIEW_SIZE;
+ const visible=cataloguePdfDraft.slice(start,start+CATALOGUE_PDF_REVIEW_SIZE);
+ host.innerHTML=`<div class="catalogue-pdf-tools"><strong>${cataloguePdfDraft.length} designs prepared · ${cataloguePdfDraft.filter(d=>d.selected).length} selected</strong><button class="btn" type="button" onclick="toggleAllCataloguePdf(true)">Select all</button><button class="btn" type="button" onclick="toggleAllCataloguePdf(false)">Clear selection</button></div><div class="catalogue-pdf-tools"><button class="btn" type="button" ${cataloguePdfReviewPage===0?'disabled':''} onclick="cataloguePdfReviewPage--;renderCataloguePdfReview()">‹ Previous 10</button><strong>Pages ${start+1}–${Math.min(start+visible.length,cataloguePdfDraft.length)} of ${cataloguePdfDraft.length}</strong><button class="btn" type="button" ${cataloguePdfReviewPage>=totalPages-1?'disabled':''} onclick="cataloguePdfReviewPage++;renderCataloguePdfReview()">Next 10 ›</button></div><div class="catalogue-pdf-pages">${visible.map((d,j)=>{const i=start+j;return `<article class="catalogue-pdf-page"><label class="catalogue-pdf-select"><input type="checkbox" ${d.selected?'checked':''} onchange="cataloguePdfDraft[${i}].selected=this.checked;renderCataloguePdfReview()"> Import page ${d.page}</label><img src="${d.imageData}" alt="Catalogue page ${d.page}" loading="lazy"><label>Design name<input value="${esc(d.name)}" oninput="cataloguePdfDraft[${i}].name=this.value"></label><label>Category<select onchange="cataloguePdfDraft[${i}].category=this.value">${['Shoes','Formal','Casual','Boots','Loafers','Sandals','Slippers','Traditional','Other'].map(c=>`<option ${d.category===c?'selected':''}>${c}</option>`).join('')}</select></label><label>Material<input value="${esc(d.material)}" placeholder="Enter if known" oninput="cataloguePdfDraft[${i}].material=this.value"></label><label>Suggested price (GH₵)<input type="number" min="0" step="0.01" value="${d.price||''}" oninput="cataloguePdfDraft[${i}].price=this.value"></label>${d.sourceText?`<details><summary>Extracted PDF text</summary><small>${esc(d.sourceText.slice(0,700))}</small></details>`:'<small class="mini">No selectable text found on this page. Name and price need manual review.</small>'}</article>`}).join('')}</div><div class="catalogue-pdf-tools"><button class="btn" type="button" ${cataloguePdfReviewPage===0?'disabled':''} onclick="cataloguePdfReviewPage--;renderCataloguePdfReview()">‹ Previous 10</button><strong>${cataloguePdfReviewPage+1} / ${totalPages}</strong><button class="btn" type="button" ${cataloguePdfReviewPage>=totalPages-1?'disabled':''} onclick="cataloguePdfReviewPage++;renderCataloguePdfReview()">Next 10 ›</button></div><div class="document-detail-actions"><button class="btn primary" type="button" onclick="confirmCataloguePdfImport()">Import all selected designs (${cataloguePdfDraft.filter(d=>d.selected).length})</button></div>`;
 }
 function toggleAllCataloguePdf(value){cataloguePdfDraft.forEach(d=>d.selected=value);renderCataloguePdfReview();}
 function confirmCataloguePdfImport(){
@@ -1009,7 +1034,7 @@ function confirmCataloguePdfImport(){
  if(duplicates.length&&!confirm(`${duplicates.length} selected design name(s) already exist in your Catalog. Import them anyway?`))return;
  const created=[];
  chosen.forEach(d=>{const record={id:uid(),designNo:makeYearCode('DSN',db.designs.concat(created),'designNo'),name:d.name.trim(),category:d.category||'Shoes',material:d.material||'',suggestedPrice:Number(d.price)||0,imageData:d.imageData,created:today,notes:`Imported from ${cataloguePdfName}, page ${d.page}. Please verify extracted details.`};created.push(record);});
- db.designs.push(...created);save();cataloguePdfDraft=[];closeDocumentDetail();catalogueSelected=null;render();alert(`${created.length} design${created.length===1?'':'s'} imported into Catalog.`);
+ db.designs.push(...created);save();cataloguePdfDraft=[];cataloguePdfReviewPage=0;closeDocumentDetail();catalogueSelected=null;render();alert(`${created.length} design${created.length===1?'':'s'} imported into Catalog.`);
 }
 function filterCatalogue(q){const input=document.activeElement;const keepFocus=input&&input.matches('.catalogue-toolbar input.search');const start=keepFocus?input.selectionStart:null;const end=keepFocus?input.selectionEnd:null;const term=String(q||'').toLowerCase();$$('.catalogue-card').forEach(card=>card.hidden=!card.dataset.search.includes(term));const visible=$$('.catalogue-card').filter(card=>!card.hidden).length;const count=$('.catalogue-count');if(count)count.textContent=visible+' design'+(visible===1?'':'s')+' in Catalog';if(keepFocus&&input&&document.activeElement!==input){input.focus({preventScroll:true});try{input.setSelectionRange(start,end);}catch(e){}}}
 function openDesignDetail(id){catalogueSelected=id;showDesignDetail(id);}
