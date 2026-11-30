@@ -318,6 +318,8 @@ body[data-theme] .ab-support-item{border-left-color:var(--accent2)}
 .calendar-month-grid .calendar-event-dot{font-size:8px!important;line-height:1.15!important;padding:2px 3px!important}
 .calendar-task-dot{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:8px;line-height:1.15;padding:2px 3px;border-radius:5px;background:color-mix(in srgb,var(--warm) 18%,var(--panel));color:var(--ink)}
 @media(max-width:720px){.calendar-month-grid .calendar-day{min-height:39px!important;padding:3px 2px!important;gap:2px!important}.calendar-month-grid .calendar-day.selected{padding:2px 1px!important}.calendar-month-grid .calendar-date-num{font-size:10px!important}.calendar-month-grid .calendar-day.today .calendar-date-num{width:18px!important;height:18px!important}.calendar-month-grid .calendar-event-dot,.calendar-month-grid .calendar-task-dot{font-size:7px!important;padding:1px 2px!important}}
+
+.catalogue-pdf-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0}.catalogue-pdf-tools strong{margin-right:auto}.catalogue-pdf-pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.catalogue-pdf-page{border:1px solid var(--line);border-radius:12px;padding:10px;min-width:0;display:grid;gap:8px}.catalogue-pdf-page img{width:100%;max-height:250px;object-fit:contain;background:#f2f4f1;border-radius:8px}.catalogue-pdf-page label{display:grid;gap:4px;font-size:12px;font-weight:650}.catalogue-pdf-page input:not([type=checkbox]),.catalogue-pdf-page select{width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;padding:9px;background:var(--panel);color:var(--ink)}.catalogue-pdf-page .catalogue-pdf-select{display:flex;align-items:center;gap:8px}.catalogue-pdf-page details{font-size:11px;overflow-wrap:anywhere}.catalogue-pdf-page details small{display:block;margin-top:5px;color:var(--muted)}@media(max-width:600px){.catalogue-pdf-pages{grid-template-columns:1fr}}
 </style>
 <style id="airbanplus-bottom-navigation">
 .bottom-nav{display:none}
@@ -391,7 +393,7 @@ body[data-theme] .ab-support-item{border-left-color:var(--accent2)}
 .notification-list{display:grid;gap:9px}.notification-card{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:13px}.notification-card.unread{border-left:4px solid var(--accent,#d7b46d)}.notification-symbol{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--bg);flex:none;font-size:17px}.notification-copy{flex:1;min-width:0}.notification-copy strong{display:block;font-size:13px}.notification-copy p{font-size:12px;color:var(--muted);margin:4px 0}.notification-copy small{font-size:10px;color:var(--muted)}.notification-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.notification-actions button{font-size:11px;padding:6px 9px}
 @media(max-width:520px){.topright{gap:6px}.topright .userpill{display:none}.notification-bell{width:35px;height:35px}}
 </style>
-<meta name="airbanplus-stage" content="1.3.31"><!-- Stage 1.3.17: automatic hidden product number, no cost-price entry/display, expandable Ready for Sale cards. -->
+<meta name="airbanplus-stage" content="1.3.39"><!-- Stage 1.3.17: automatic hidden product number, no cost-price entry/display, expandable Ready for Sale cards. -->
 
 <style id="airbanplus-navigation-save-fix-v1">
 /* Stage 1.3.27 — stable mobile navigation and reachable form actions.
@@ -655,11 +657,39 @@ function updateNotificationBadges(){const state=notificationState(),items=active
 function markNotificationSeen(id){const s=notificationState();if(!s.notificationSeen.includes(id))s.notificationSeen.push(id);save();renderNotifications($('#view'));}
 function dismissNotification(id){const s=notificationState();if(!s.notificationDismissed.includes(id))s.notificationDismissed.push(id);save();renderNotifications($('#view'));}
 function renderNotifications(v){const state=notificationState(),{items,unread}=updateNotificationBadges();const all=items.map(n=>`<article class="notification-card ${state.notificationSeen.includes(n.id)?'':'unread'}"><span class="notification-symbol">${n.type==='overdue'?'!':n.type==='task'?'✓':n.type==='event'?'▦':'◷'}</span><div class="notification-copy"><strong>${esc(n.title)}</strong><p>${esc(n.message)}</p><small>${n.date===notificationDateOffset(1)?'Tomorrow':n.date<notificationDateOffset(0)?'Overdue':'Due'} · ${esc(n.date)}</small><div class="notification-actions">${!state.notificationSeen.includes(n.id)?`<button class="btn small" onclick="markNotificationSeen('${n.id}')">Mark as read</button>`:''}<button class="btn small" onclick="dismissNotification('${n.id}')">Dismiss</button>${n.type==='order'?`<button class="btn small" onclick="go('orders')">View orders</button>`:n.type==='task'?`<button class="btn small" onclick="go('production')">View work</button>`:n.type==='event'?`<button class="btn small" onclick="go('calendar')">Open calendar</button>`:''}</div></div></article>`).join('');
- v.innerHTML=pageHead('Notifications Centre','A daily view of orders, tasks and appointments that need your attention.')+`<section class="panel"><div class="panelhead"><div><h3>Reminder settings</h3><p class="mini">${unread} unread · ${items.length} active reminders</p></div><button class="btn small" onclick="enableDeviceNotifications()">Enable device alerts</button></div><div class="notice">In-app reminders update while AIRBANPLUS is open. Device alerts require notification permission. Alerts while the app is fully closed need native push / scheduled-notification support in a later deployment.</div></section><section class="panel"><div class="panelhead"><h3>Needs attention</h3><button class="btn small" onclick="markAllNotificationsRead()">Mark all as read</button></div><div class="notification-list">${all||'<div class="empty">You are all caught up. New reminders will appear here when orders, tasks or calendar events are due tomorrow or overdue.</div>'}</div></section>`;}
+ v.innerHTML=pageHead('Notifications Centre','A daily view of orders, tasks and appointments that need your attention.')+`<section class="panel"><div class="panelhead"><div><h3>Reminder settings</h3><p class="mini">${unread} unread · ${items.length} active reminders</p></div><button class="btn small" onclick="enableDeviceNotifications()">${db.settings.deviceNotificationsEnabled?'Recheck phone alerts':'Enable phone alerts'}</button></div><div class="notice">In-app reminders update while AIRBANPLUS is open. Phone alerts use Android notifications when permission is granted. Background alerts while AIRBANPLUS is fully closed require the push-server connection; this GitHub Pages version is prepared for that connection but does not send closed-app alerts yet.</div></section><section class="panel"><div class="panelhead"><h3>Needs attention</h3><button class="btn small" onclick="markAllNotificationsRead()">Mark all as read</button></div><div class="notification-list">${all||'<div class="empty">You are all caught up. New reminders will appear here when orders, tasks or calendar events are due tomorrow or overdue.</div>'}</div></section>`;}
 function markAllNotificationsRead(){const s=notificationState();for(const n of activeNotifications())if(!s.notificationSeen.includes(n.id))s.notificationSeen.push(n.id);save();renderNotifications($('#view'));}
-async function enableDeviceNotifications(){if(!('Notification'in window)){alert('This browser does not support device notifications. In-app reminders will still work.');return;}try{const permission=await Notification.requestPermission();if(permission!=='granted'){alert('Device notifications were not enabled. You can still view reminders inside AIRBANPLUS.');return;}alert('Device alerts enabled while AIRBANPLUS is active. Alerts while the app is closed require native notification support in a later deployment.');sendDueDeviceNotifications();}catch(e){alert('Could not enable device alerts in this browser.');}}
-function sendDueDeviceNotifications(){if(!('Notification'in window)||Notification.permission!=='granted')return;const s=notificationState();for(const n of activeNotifications()){if(s.notificationSent.includes(n.id))continue;try{new Notification('AIRBANPLUS · '+n.title,{body:n.message,tag:n.id});s.notificationSent.push(n.id);}catch(e){console.warn('AIRBANPLUS notification could not be displayed:',e);}}save();}
+async function enableDeviceNotifications(){
+ if(!('Notification' in window)){alert('This browser does not support device notifications. Please install AIRBANPLUS from Chrome on Android or use a supported browser.');return;}
+ try{
+  const permission=Notification.permission==='default'?await Notification.requestPermission():Notification.permission;
+  if(permission!=='granted'){alert('Phone notifications were not enabled. Allow notifications for AIRBANPLUS in your browser or phone settings, then try again.');return;}
+  if(!('serviceWorker' in navigator)){alert('This browser cannot register the AIRBANPLUS notification service.');return;}
+  const registration=await navigator.serviceWorker.ready;
+  db.settings.deviceNotificationsEnabled=true;save();
+  if(registration && registration.showNotification){await registration.showNotification('AIRBANPLUS notifications enabled',{body:'This device can now display AIRBANPLUS reminders. Background alerts while the app is fully closed still need the push-server connection.',icon:'./icons/icon-192.png',badge:'./icons/icon-192.png',tag:'airbanplus-enabled'});}
+  else{new Notification('AIRBANPLUS notifications enabled',{body:'Device alerts are enabled while AIRBANPLUS is active.'});}
+  sendDueDeviceNotifications();renderNotifications($('#view'));
+ }catch(e){console.warn('AIRBANPLUS device notification setup failed:',e);alert('Could not enable phone notifications. Check that AIRBANPLUS is installed and that this site has notification permission.');}
+}
+async function sendDueDeviceNotifications(){
+ if(!('Notification'in window)||Notification.permission!=='granted')return;
+ const s=notificationState();
+ let registration=null;
+ try{if('serviceWorker'in navigator)registration=await navigator.serviceWorker.ready;}catch(e){console.warn('Notification service worker is not ready:',e);}
+ for(const n of activeNotifications()){
+  if(s.notificationSent.includes(n.id))continue;
+  try{
+   const options={body:n.message,tag:n.id,data:{notificationId:n.id,url:'./?open=notifications'},icon:'./icons/icon-192.png',badge:'./icons/icon-192.png'};
+   if(registration&&registration.showNotification)await registration.showNotification('AIRBANPLUS · '+n.title,options);
+   else new Notification('AIRBANPLUS · '+n.title,options);
+   s.notificationSent.push(n.id);
+  }catch(e){console.warn('AIRBANPLUS notification could not be displayed:',e);}
+ }
+ save();
+}
 function refreshNotifications(){updateNotificationBadges();sendDueDeviceNotifications();}
+navigator.serviceWorker?.addEventListener('message',event=>{if(event.data?.type==='AIRBANPLUS_OPEN_NOTIFICATIONS')go('notifications');});
 $('#notificationBell')?.addEventListener('click',()=>go('notifications'));
 setInterval(refreshNotifications,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshNotifications();});
 
@@ -916,8 +946,70 @@ function renderCatalogue(v){
  v.innerHTML=pageHead('Catalog','Your reusable shoe designs and reference library. These are design references, not finished stock.',`<button class="btn primary" onclick="openForm('designs')">＋ Add design</button>`)+`<div class="catalogue-import-panel"><div><strong>Import a complete shoe catalogue (PDF)</strong><p>Upload your PDF to prepare individual shoe entries for review before importing.</p></div><button class="btn" type="button" onclick="requestCataloguePdfUpload()">＋ Import PDF catalogue</button></div><div class="catalogue-toolbar"><input class="search" value="${esc(catalogueQuery)}" placeholder="Search designs, materials, colours..." oninput="catalogueQuery=this.value;filterCatalogue(this.value)"><div class="catalogue-cats">${cats.map(c=>`<button class="catalogue-chip ${catalogueCategory===c?'active':''}" onclick="catalogueCategory='${esc(c).replace(/'/g,"\\'")}';render()">${esc(c)}</button>`).join('')}</div></div><div class="catalogue-count">${list.length} design${list.length===1?'':'s'} in Catalog</div><div class="catalogue-grid">${cards||'<div class="empty catalogue-empty">No designs match this search. Add your first design to build your reference library.</div>'}</div><section class="panel catalogue-detail" id="catalogueDetail" hidden></section>`;
  if(catalogueSelected&&db.designs.some(d=>d.id===catalogueSelected))showDesignDetail(catalogueSelected);
 }
-function requestCataloguePdfUpload(){
- openDocumentDetail('Import PDF catalogue',`<div class="document-detail-section"><p>Choose your catalogue PDF to begin the import setup. The extraction rules need to match the way shoe images, names and prices are arranged in your actual PDF so that entries are not mixed up.</p><p><strong>Next step:</strong> upload the PDF in this ChatGPT conversation. I can then configure and test the importer against its real pages before enabling automatic extraction in the app.</p><div class="notice">No catalogue designs or prices will be added until you review and confirm the extracted entries.</div></div>`);
+let cataloguePdfDraft=[];
+let cataloguePdfName='';
+async function requestCataloguePdfUpload(){
+ cataloguePdfDraft=[];cataloguePdfName='';
+ openDocumentDetail('Import shoe catalogue PDF',`<div class="document-detail-section"><p>Select your catalogue PDF from this device. AIRBANPLUS will prepare one design from each page. Text-based names and prices are detected where possible; you can correct every entry before saving.</p><label class="field full"><strong>Choose catalogue PDF</strong><input id="cataloguePdfFile" type="file" accept="application/pdf,.pdf" onchange="processCataloguePdf(this.files[0])"></label><div id="cataloguePdfStatus" class="notice">Your existing Catalog will not be changed until you confirm the import.</div><div id="cataloguePdfReview"></div></div>`);
+}
+async function loadCataloguePdfEngine(){
+ if(window.pdfjsLib)return window.pdfjsLib;
+ if(window.__airbanPdfLoading)return window.__airbanPdfLoading;
+ window.__airbanPdfLoading=new Promise((resolve,reject)=>{
+  // PDF.js 4.x is an ES module; load it through a module script and expose the library.
+  const mod=document.createElement('script');mod.type='module';mod.textContent=`import * as pdfjsLib from 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs'; window.pdfjsLib=pdfjsLib; window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs'; window.dispatchEvent(new Event('airban-pdf-ready'));`;
+  const timer=setTimeout(()=>reject(new Error('PDF engine could not be loaded. Connect to the internet and try again.')),20000);
+  window.addEventListener('airban-pdf-ready',()=>{clearTimeout(timer);resolve(window.pdfjsLib)},{once:true});
+  mod.onerror=()=>{clearTimeout(timer);reject(new Error('Could not load the PDF processing engine. Check your internet connection.'));};document.head.appendChild(mod);
+ });
+ return window.__airbanPdfLoading;
+}
+function guessCatalogueName(text,page){
+ const lines=String(text||'').split(/\n/).map(x=>x.trim()).filter(x=>x.length>2);
+ const clean=lines.find(x=>!/(GH.?[₵¢]|GHS|\$|€|£)\s*\d|\b\d+(?:\.\d{2})?\s*(?:GHS|GH₵)\b/i.test(x)&&!/^page\s+\d+/i.test(x)&&x.length<90);
+ return clean||`Shoe Design Page ${page}`;
+}
+function guessCataloguePrice(text){
+ const t=String(text||'');const patterns=[/(?:GH\s?₵|GHS|₵|GH¢)\s*([\d,]+(?:\.\d{1,2})?)/i,/([\d,]+(?:\.\d{1,2})?)\s*(?:GH\s?₵|GHS|₵|GH¢)/i];
+ for(const re of patterns){const m=t.match(re);if(m)return Number(m[1].replace(/,/g,''))||0;}return 0;
+}
+async function processCataloguePdf(file){
+ const status=$('#cataloguePdfStatus'),review=$('#cataloguePdfReview');if(!file)return;
+ if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf')){status.textContent='Please choose a PDF file.';return;}
+ if(file.size>35*1024*1024){status.textContent='This PDF is larger than 35 MB. Please use a smaller or compressed copy.';return;}
+ status.textContent='Loading PDF tools and reading your catalogue…';review.innerHTML='';
+ try{
+  const pdfjs=await loadCataloguePdfEngine();cataloguePdfName=file.name;
+  const pdf=await pdfjs.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
+  if(pdf.numPages>30)throw new Error('This importer currently supports up to 30 pages at a time. Split the PDF into smaller parts.');
+  cataloguePdfDraft=[];
+  for(let n=1;n<=pdf.numPages;n++){
+   status.textContent=`Preparing page ${n} of ${pdf.numPages}…`;
+   const page=await pdf.getPage(n),viewport=page.getViewport({scale:Math.min(1.25,900/page.getViewport({scale:1}).width)});
+   const canvas=document.createElement('canvas');canvas.width=Math.round(viewport.width);canvas.height=Math.round(viewport.height);
+   await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;
+   const imageData=canvas.toDataURL('image/jpeg',.58);canvas.width=canvas.height=1;
+   const textContent=await page.getTextContent();const pageText=textContent.items.map(x=>x.str+(x.hasEOL?'\n':' ')).join('').replace(/[ \t]+/g,' ').replace(/\n{2,}/g,'\n').trim();
+   cataloguePdfDraft.push({page:n,imageData,name:guessCatalogueName(pageText,n),price:guessCataloguePrice(pageText),category:'Shoes',material:'',selected:true,sourceText:pageText});
+  }
+  renderCataloguePdfReview();status.textContent=`${pdf.numPages} page${pdf.numPages===1?'':'s'} prepared from ${file.name}. Review names and prices, then import the selected designs.`;
+ }catch(err){console.error(err);status.textContent=err.message||'Could not read this PDF. Please try another PDF.';}
+}
+function renderCataloguePdfReview(){
+ const host=$('#cataloguePdfReview');if(!host)return;
+ host.innerHTML=`<div class="catalogue-pdf-tools"><strong>${cataloguePdfDraft.length} designs prepared</strong><button class="btn" type="button" onclick="toggleAllCataloguePdf(true)">Select all</button><button class="btn" type="button" onclick="toggleAllCataloguePdf(false)">Clear selection</button></div><div class="catalogue-pdf-pages">${cataloguePdfDraft.map((d,i)=>`<article class="catalogue-pdf-page"><label class="catalogue-pdf-select"><input type="checkbox" ${d.selected?'checked':''} onchange="cataloguePdfDraft[${i}].selected=this.checked"> Import page ${d.page}</label><img src="${d.imageData}" alt="Catalogue page ${d.page}"><label>Design name<input value="${esc(d.name)}" oninput="cataloguePdfDraft[${i}].name=this.value"></label><label>Category<select onchange="cataloguePdfDraft[${i}].category=this.value">${['Shoes','Formal','Casual','Boots','Loafers','Sandals','Slippers','Traditional','Other'].map(c=>`<option ${d.category===c?'selected':''}>${c}</option>`).join('')}</select></label><label>Material<input value="${esc(d.material)}" placeholder="Enter if known" oninput="cataloguePdfDraft[${i}].material=this.value"></label><label>Suggested price (GH₵)<input type="number" min="0" step="0.01" value="${d.price||''}" oninput="cataloguePdfDraft[${i}].price=this.value"></label>${d.sourceText?`<details><summary>Extracted PDF text</summary><small>${esc(d.sourceText.slice(0,700))}</small></details>`:'<small class="mini">No selectable text found on this page. Name and price need manual review.</small>'}</article>`).join('')}</div><div class="document-detail-actions"><button class="btn primary" type="button" onclick="confirmCataloguePdfImport()">Import selected designs</button></div>`;
+}
+function toggleAllCataloguePdf(value){cataloguePdfDraft.forEach(d=>d.selected=value);renderCataloguePdfReview();}
+function confirmCataloguePdfImport(){
+ const chosen=cataloguePdfDraft.filter(d=>d.selected);
+ if(!chosen.length){alert('Select at least one page to import.');return;}
+ if(chosen.some(d=>!String(d.name||'').trim())){alert('Every selected design needs a name.');return;}
+ const existing=new Set(db.designs.map(d=>String(d.name||'').trim().toLowerCase()));
+ const duplicates=chosen.filter(d=>existing.has(d.name.trim().toLowerCase()));
+ if(duplicates.length&&!confirm(`${duplicates.length} selected design name(s) already exist in your Catalog. Import them anyway?`))return;
+ const created=[];
+ chosen.forEach(d=>{const record={id:uid(),designNo:makeYearCode('DSN',db.designs.concat(created),'designNo'),name:d.name.trim(),category:d.category||'Shoes',material:d.material||'',suggestedPrice:Number(d.price)||0,imageData:d.imageData,created:today,notes:`Imported from ${cataloguePdfName}, page ${d.page}. Please verify extracted details.`};created.push(record);});
+ db.designs.push(...created);save();cataloguePdfDraft=[];closeDocumentDetail();catalogueSelected=null;render();alert(`${created.length} design${created.length===1?'':'s'} imported into Catalog.`);
 }
 function filterCatalogue(q){const input=document.activeElement;const keepFocus=input&&input.matches('.catalogue-toolbar input.search');const start=keepFocus?input.selectionStart:null;const end=keepFocus?input.selectionEnd:null;const term=String(q||'').toLowerCase();$$('.catalogue-card').forEach(card=>card.hidden=!card.dataset.search.includes(term));const visible=$$('.catalogue-card').filter(card=>!card.hidden).length;const count=$('.catalogue-count');if(count)count.textContent=visible+' design'+(visible===1?'':'s')+' in Catalog';if(keepFocus&&input&&document.activeElement!==input){input.focus({preventScroll:true});try{input.setSelectionRange(start,end);}catch(e){}}}
 function openDesignDetail(id){catalogueSelected=id;showDesignDetail(id);}
@@ -1665,6 +1757,7 @@ abInitialise().finally(()=>{render();abLockBoot();});
  };
  window.showWorkerActivity=function(id){const w=db.team.find(x=>x.id===id);if(!w)return;const rows=(db.settings?.staffActivity||[]).filter(a=>a.worker===w.name).map(a=>`<div class="detail-line"><span><b>${esc(a.action)}</b><small style="display:block">${esc(a.detail||'')}</small></span><small>${new Date(a.at).toLocaleString()}</small></div>`).join('');openDocumentDetail('Team activity · '+w.name,rows||'<div class="empty">No activity recorded for this worker profile yet.</div>');};
 
+ if(new URLSearchParams(location.search).get('open')==='notifications'){setTimeout(()=>go('notifications'),350);}
  // Navigation stays visible after every page render and Home activation on mobile.
  const nav=document.getElementById('bottomNav');if(nav){nav.hidden=false;document.body.appendChild(nav);}updateNotificationBadges();
 })();
