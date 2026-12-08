@@ -343,8 +343,19 @@ body[data-theme] .ab-support-item{border-left-color:var(--accent2)}
 .order-catalogue-choice small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
 
 
-/* 1.3.50 — prevent order-card overflow clipping and keep the opened status menu above following cards. */
+/* 1.3.86 — vertically stack per-item order thumbnails at the existing thumbnail size. */
 .order-record-card{position:relative;z-index:1;overflow:visible!important}
+.order-record-open{align-items:center}
+.order-record-thumbnails{width:64px;flex:0 0 64px;display:flex;flex-direction:column;gap:5px;align-self:center}
+.order-record-thumb{position:relative;width:64px;height:64px;flex:none;border-radius:50%;overflow:hidden;border:1px solid var(--line);background:var(--panel-2,var(--bg));display:grid;place-items:center}
+.order-record-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.order-record-thumb-more{position:absolute;inset:0;display:grid;place-items:center;background:#0008;color:#fff;font-weight:800;font-size:17px}
+.order-record-thumb-placeholder{width:100%;height:100%;display:grid;place-items:center}
+.order-record-thumb-placeholder img{object-fit:contain;padding:5px;box-sizing:border-box}
+.order-record-card .compact-record-main strong{font-size:15px;line-height:1.3}
+.order-record-card .compact-record-main small{margin-top:4px}
+@media(max-width:480px){.order-record-thumbnails{width:56px;flex-basis:56px;gap:4px}.order-record-thumb{width:56px;height:56px}.order-record-card .compact-record-main strong{font-size:14px}}
+
 .order-record-card.status-menu-open{z-index:1000}
 .order-record-card.status-menu-open .order-status-wrap{position:relative;z-index:1001}
 .order-record-card.status-menu-open .order-status-menu{position:absolute;z-index:1002;display:block}
@@ -1134,13 +1145,17 @@ function renderOrders(v){
   const shoe=orderItems.length>1?`${orderItems.length} items · ${orderItems.slice(0,2).map(x=>x.name).filter(Boolean).join(', ')}${orderItems.length>2?'…':''}`:(o.shoeType||o.productName||o.shoeName||'Custom order');
   const orderImage=o.designImage||o.imageData||o.photoData||o.designRef||'';
   const validImage=/^(data:image\/|https?:\/\/)/i.test(String(orderImage));
+  const thumbnailItems=orderItems.slice(0,2).map((item,index)=>{const candidate=item.imageData||item.image|| (index===0?orderImage:'');const ok=/^(data:image\/|https?:\/\/)/i.test(String(candidate));return {src:ok?candidate:'',name:item.name||`Order item ${index+1}`};});
+  if(!thumbnailItems.length&&validImage)thumbnailItems.push({src:orderImage,name:shoe});
+  if(!thumbnailItems.length)thumbnailItems.push({src:'',name:shoe});
+  const thumbnailMarkup=`<span class="order-record-thumbnails">${thumbnailItems.map((item,index)=>`<span class="order-record-thumb">${item.src?`<img src="${esc(item.src)}" alt="${esc(item.name)}">`:`<span class="order-record-thumb-placeholder">${oxfordShoeSilhouette()}</span>`}${index===1&&orderItems.length>2?`<span class="order-record-thumb-more">+${orderItems.length-2}</span>`:''}</span>`).join('')}</span>`;
   const customerId=o.customerId||'';
   const customerOrders=db.orders.filter(x=>customerId?x.customerId===customerId:orderCustomer(x)===orderCustomer(o)).length;
   const status=o.status||'Pending';
   const statusOptions=[...new Set([...orderStatusOptions(),status])];
   const statusControl=`<span class="order-status-wrap"><button type="button" class="order-quick-status" aria-label="Change order status, currently ${esc(status)}" aria-expanded="false" onclick="event.stopPropagation();this.setAttribute('aria-expanded',String(!document.getElementById('orderStatusMenu_${esc(o.id)}').hidden));toggleOrderStatusMenu('${esc(o.id)}')">${esc(status)}</button><span class="order-status-menu" id="orderStatusMenu_${esc(o.id)}" hidden>${statusOptions.map(x=>`<button type="button" class="order-status-option ${x===status?'current':''}" onclick="event.stopPropagation();changeOrderStatus('${esc(o.id)}','${esc(x)}')"><i class="order-status-dot"></i>${esc(x)}</button>`).join('')}</span></span>`;
   return `<article class="compact-record-card order-record-card" data-search="${esc(`${o.orderNo||''} ${orderCustomer(o)} ${shoe} ${status}`.toLowerCase())}">
-   <div class="order-record-open"><span class="order-record-avatar">${validImage?`<img src="${esc(orderImage)}" alt="${esc(shoe)}">`:oxfordShoeSilhouette()}</span><span class="compact-record-main"><button type="button" class="customer-name-link" onclick="openCustomerOrderHistory('${esc(customerId)}','${esc(orderCustomer(o)).replace(/'/g, '&#39;')}')">${esc(orderCustomer(o)||'Customer not set')}</button><button type="button" class="order-shoe-link" onclick="openRecordDetail('orders','${o.id}')">${esc(shoe)}</button><small class="compact-record-meta">${esc(o.orderNo||'')} · ${orderItems.length} item${orderItems.length===1?'':'s'} · Due ${esc(o.due||'—')}</small><div class="order-status-line">${statusControl}</div></span><span class="compact-record-end">${o.price!==undefined&&o.price!==''?`<strong>${esc(money(o.price))}</strong>`:''}<button type="button" class="compact-record-chevron" onclick="openRecordDetail('orders','${o.id}')" aria-label="Open order">›</button></span></div>
+   <div class="order-record-open">${thumbnailMarkup}<span class="compact-record-main"><button type="button" class="customer-name-link" onclick="openCustomerOrderHistory('${esc(customerId)}','${esc(orderCustomer(o)).replace(/'/g, '&#39;')}')">${esc(orderCustomer(o)||'Customer not set')}</button><button type="button" class="order-shoe-link" onclick="openRecordDetail('orders','${o.id}')">${esc(shoe)}</button><small class="compact-record-meta">${esc(o.orderNo||'')} · ${orderItems.length} item${orderItems.length===1?'':'s'} · Due ${esc(o.due||'—')}</small><div class="order-status-line">${statusControl}</div></span><span class="compact-record-end">${o.price!==undefined&&o.price!==''?`<strong>${esc(money(o.price))}</strong>`:''}<button type="button" class="compact-record-chevron" onclick="openRecordDetail('orders','${o.id}')" aria-label="Open order">›</button></span></div>
    <button class="order-customer-history-link" type="button" onclick="openCustomerOrderHistory('${esc(customerId)}','${esc(orderCustomer(o)).replace(/'/g, '&#39;')}')">${customerOrders} order${customerOrders===1?'':'s'} · View customer orders</button>
   </article>`;
  };
