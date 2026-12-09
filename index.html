@@ -429,6 +429,38 @@ body[data-theme] .ab-support-item{border-left-color:var(--accent2)}
 .order-item-image-choice-actions{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:8px}.order-item-catalogue-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-height:280px;overflow:auto;padding:3px}
 .order-item-catalogue-card{min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--surface,#fff);padding:7px;text-align:left;color:inherit;cursor:pointer}.order-item-catalogue-card img{display:block;width:100%;height:104px;object-fit:contain;border-radius:7px;background:#f5f5f1}.order-item-catalogue-card strong{display:block;font-size:12px;margin-top:5px}.order-item-catalogue-card small{display:block;color:var(--muted);font-size:11px;margin-top:2px}.order-item-catalogue-card[hidden]{display:none!important}
 @media(max-width:480px){.order-item-image-preview{width:92px;height:86px}.order-item-image-area{grid-template-columns:92px minmax(0,1fr);gap:9px;padding:8px}.order-item-image-preview{width:92px;height:86px}.order-item-catalogue-card img{height:88px}}
+
+/* Shop page visual refinement v1.4.01 */
+.shop-summary-stats{gap:6px!important;margin:0 0 10px!important}
+.shop-summary-stats>.stat{padding:7px 7px!important;border-radius:11px!important;box-shadow:none!important}
+.shop-summary-stats>.stat .label{font-size:clamp(8px,1vw,10px)!important;line-height:1.15;min-height:2.15em}
+.shop-summary-stats>.stat .value{font-size:clamp(10px,1.55vw,18px)!important;line-height:1.12;margin:3px 0 0!important}
+.shop-summary-stats>.stat .hint{display:none!important}
+.catalogue-toolbar{gap:8px!important;margin:10px 0 8px!important;align-items:center}
+.catalogue-toolbar>.search{flex:1 1 220px;min-width:0;max-width:none!important;margin:0}
+.catalogue-toolbar>.btn{flex:0 0 auto;padding:9px 12px!important;white-space:nowrap}
+.catalogue-cats{flex:1 1 100%;gap:6px!important;padding:1px 0 3px!important}
+.catalogue-chip{padding:7px 11px!important;font-size:11px!important}
+.catalogue-count{margin:5px 2px 9px!important}
+.shop-product-card{box-shadow:0 2px 8px #0000000a!important;border-radius:14px!important}
+.shop-product-photo{background:#f5f6f2}
+.shop-product-card-info{gap:5px!important;padding:10px!important}
+.shop-product-card-info>b{font-size:13px!important}
+.shop-product-card-info>strong{font-size:16px!important}
+.shop-stock-summary{margin-top:1px}
+.shop-stock-drilldown{padding-top:7px!important;margin-top:2px!important}
+@media(max-width:600px){
+ .shop-summary-stats{gap:5px!important;margin-bottom:8px!important}
+ .shop-summary-stats>.stat{padding:7px 4px!important}
+ .shop-summary-stats>.stat .label{font-size:8px!important;min-height:2.1em}
+ .shop-summary-stats>.stat .value{font-size:clamp(9px,2.65vw,12px)!important}
+ .catalogue-toolbar{gap:7px!important;margin:8px 0 7px!important}
+ .catalogue-toolbar>.btn{padding:8px 10px!important;font-size:11px!important}
+ .catalogue-chip{padding:7px 10px!important}
+ .shop-product-card-info{padding:8px!important}
+ .shop-product-card-info>b{font-size:12px!important}
+ .shop-product-card-info>strong{font-size:14px!important}
+}
 </style>
 <style id="airbanplus-bottom-navigation">
 .bottom-nav{display:none}
@@ -1385,7 +1417,7 @@ function renderProducts(v){
  const cards=rows.map(p=>{const img=p.imageData||'';const colour=p.colour||'Colour not set';const qty=productPairCount(p);const low=qty>0&&qty<=Number(p.reorder||0);const stockLabel=qty<=0?'Out of stock':low?'Low stock':'In stock';const searchText=[p.name,p.sku,p.category,p.size,p.colour,p.status,...Object.keys(p.sizeStock||{}).map(k=>(p.sizeSystem||'UK')+' '+k)].join(' ').toLowerCase();return `<div class="catalogue-item shop-product-item"><button type="button" class="catalogue-card shop-product-card" data-search="${esc(searchText)}" onclick="openProductDetail('${p.id}')" aria-label="View ${esc(p.name||'product')} details and stock"><div class="catalogue-photo shop-product-photo">${img?`<img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy">`:'<span class="catalogue-placeholder">👞</span>'}<span class="catalogue-category">${esc(p.category||'Shoes')}</span></div><div class="catalogue-card-info shop-product-card-info"><b>${esc(p.name||'Unnamed product')}</b><div class="mini">${esc(colour)}</div><strong>${money(p.sellingPrice||0)} <small>/ pair</small></strong><div class="shop-stock-summary"><span class="shop-stock-quantity">${qty} ${qty===1?'pair':'pairs'} available</span><span class="shop-stock-state">${stockLabel}</span></div><div class="shop-stock-drilldown">View size breakdown <span aria-hidden="true">›</span></div></div></button></div>`}).join('');
  const lowStockCount=(db.products||[]).filter(p=>productPairCount(p)<=Number(p.reorder||0)).length;
  v.innerHTML=pageHead('Shop','Finished shoes you have already made and can sell now. Stock here is separate from customer orders and Catalog designs.')+
- `<div class="grid shop-summary-stats">${stat('Product types',(db.products||[]).length,'Finished products')}${stat('Pairs available',totalUnits,'Total quantity across sizes')}${stat('Low / out of stock',lowStockCount,'At or below alert level')}${stat('Retail stock value',money(stockValue),'Based on selling prices')}</div><div class="catalogue-toolbar"><input class="search" value="${esc(window.productQuery||'')}" placeholder="Search name, product number, size, colour..." oninput="window.productQuery=this.value;renderProducts(document.getElementById('view'))"><button type="button" class="btn small" onclick="openShopSalesHistory()">Sales history</button><div class="catalogue-cats">${['All','Available','Low stock','Out of stock'].map(f=>`<button class="catalogue-chip ${(filter===f?'active':'')}" onclick="window.productFilter='${f}';renderProducts(document.getElementById('view'))">${f}</button>`).join('')}</div></div><div class="catalogue-count">${rows.length} finished product record${rows.length===1?'':'s'}</div><div class="catalogue-grid">${cards||'<div class="empty catalogue-empty">Your Shop is empty. Add shoes you have already made and are ready to sell.</div>'}</div><section class="panel catalogue-detail product-detail" id="productDetail" hidden></section><div class="notice">Record each Shop sale using the Sell action on a product. Sales reduce size-specific stock and are recorded separately from customer orders.</div><div class="catalogue-fab-wrap"><div class="catalogue-fab-menu" id="shopAddMenu"><button type="button" onclick="closeShopAddMenu();openForm('products')">＋ Add finished product</button></div><button type="button" class="catalogue-fab" aria-label="Add finished product" aria-expanded="false" onclick="toggleShopAddMenu()">＋</button></div>`;
+ `<div class="grid shop-summary-stats">${stat('Product types',(db.products||[]).length,'Finished products')}${stat('Pairs available',totalUnits,'Total quantity across sizes')}${stat('Low / out of stock',lowStockCount,'At or below alert level')}${stat('Retail stock value',money(stockValue),'Based on selling prices')}</div><div class="catalogue-toolbar"><input class="search" value="${esc(window.productQuery||'')}" placeholder="Search name, product number, size, colour..." oninput="window.productQuery=this.value;renderProducts(document.getElementById('view'))"><button type="button" class="btn small" onclick="openShopSalesHistory()">Sales history</button><div class="catalogue-cats">${['All','Available','Low stock','Out of stock'].map(f=>`<button class="catalogue-chip ${(filter===f?'active':'')}" onclick="window.productFilter='${f}';renderProducts(document.getElementById('view'))">${f}</button>`).join('')}</div></div><div class="catalogue-count">${rows.length} finished product record${rows.length===1?'':'s'}</div><div class="catalogue-grid">${cards||'<div class="empty catalogue-empty">Your Shop is empty. Add shoes you have already made and are ready to sell.</div>'}</div><section class="panel catalogue-detail product-detail" id="productDetail" hidden></section><div class="catalogue-fab-wrap"><div class="catalogue-fab-menu" id="shopAddMenu"><button type="button" onclick="closeShopAddMenu();openForm('products')">＋ Add finished product</button></div><button type="button" class="catalogue-fab" aria-label="Add finished product" aria-expanded="false" onclick="toggleShopAddMenu()">＋</button></div>`;
  if(window.productSelected&&(db.products||[]).some(p=>p.id===window.productSelected))showProductDetail(window.productSelected);
 }
 function openProductDetail(id){window.productSelected=id;showProductDetail(id);}
