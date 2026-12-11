@@ -1,60 +1,67 @@
-const CACHE_NAME = 'airbanplus-manager-shell-v3-notifications';
-const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon.svg'];
-self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
+/* AIRBANPLUS Manager offline app shell */
+const CACHE_NAME = "airbanplus-manager-v1.4.29";
+const APP_SHELL = [
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./icons/icon.svg",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png"
+];
+
+self.addEventListener("install", event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.addAll(APP_SHELL);
+    await self.skipWaiting();
+  })());
 });
-self.addEventListener('activate', event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('airbanplus-manager-shell-') && key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim()));
+
+self.addEventListener("activate", event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(key => key.startsWith("airbanplus-manager-") && key !== CACHE_NAME)
+      .map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
-self.addEventListener('fetch', event => {
+
+self.addEventListener("fetch", event => {
   const request = event.request;
-  if (request.method !== 'GET') return;
-  const requestUrl = new URL(request.url);
-  const pdfEngineRequest = requestUrl.hostname === 'cdnjs.cloudflare.com' && requestUrl.pathname.startsWith('/ajax/libs/pdf.js/4.10.38/');
-  if (requestUrl.origin !== self.location.origin && !pdfEngineRequest) return;
-  if (pdfEngineRequest) {
-    event.respondWith(caches.match(request).then(cached => cached || fetch(request).then(response => { if (response.ok) caches.open(CACHE_NAME).then(cache => cache.put(request, response.clone())); return response; })));
-    return;
-  }
-  if (request.mode === 'navigate') {
-    event.respondWith(fetch(request).then(response => {
-      const copy = response.clone();
-      caches.open(CACHE_NAME).then(cache => cache.put('./index.html', copy));
-      return response;
-    }).catch(() => caches.match('./index.html')));
-    return;
-  }
-  event.respondWith(caches.match(request).then(cached => cached || fetch(request)));
-});
+  if (request.method !== "GET") return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
 
-// Receives Web Push payloads once a push provider/backend is connected.
-self.addEventListener('push', event => {
-  let payload = {};
-  try { payload = event.data ? event.data.json() : {}; }
-  catch (_) { payload = { body: event.data ? event.data.text() : '' }; }
-  const title = payload.title || 'AIRBANPLUS';
-  const options = {
-    body: payload.body || 'You have a new business reminder.',
-    icon: './icons/icon-192.png',
-    badge: './icons/icon-192.png',
-    tag: payload.tag || payload.notificationId || 'airbanplus-push',
-    data: { url: payload.url || './?open=notifications', notificationId: payload.notificationId || null },
-    renotify: true
-  };
-  event.waitUntil(self.registration.showNotification(title, options));
-});
-
-self.addEventListener('notificationclick', event => {
-  event.notification.close();
-  const target = new URL(event.notification.data?.url || './?open=notifications', self.location.origin).href;
-  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(async clients => {
-    for (const client of clients) {
-      if ('focus' in client) {
-        await client.focus();
-        client.postMessage({ type: 'AIRBANPLUS_OPEN_NOTIFICATIONS', notificationId: event.notification.data?.notificationId || null });
-        return;
+  if (request.mode === "navigate") {
+    event.respondWith((async () => {
+      try {
+        const fresh = await fetch(request);
+        const cache = await caches.open(CACHE_NAME);
+        cache.put("./index.html", fresh.clone());
+        return fresh;
+      } catch (_) {
+        return (await caches.match("./index.html")) ||
+               (await caches.match("./")) ||
+               new Response("AIRBANPLUS Manager is not available offline yet. Open it once while connected to the internet.", {
+                 status: 503, headers: {"Content-Type": "text/plain; charset=utf-8"}
+               });
       }
+    })());
+    return;
+  }
+
+  event.respondWith((async () => {
+    const cached = await caches.match(request);
+    if (cached) return cached;
+    try {
+      const response = await fetch(request);
+      if (response && response.ok) {
+        const cache = await caches.open(CACHE_NAME);
+        cache.put(request, response.clone());
+      }
+      return response;
+    } catch (_) {
+      return new Response("", {status: 503, statusText: "Offline"});
     }
-    if (self.clients.openWindow) return self.clients.openWindow(target);
-  }));
+  })());
 });
