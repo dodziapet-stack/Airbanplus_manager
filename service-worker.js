@@ -1,5 +1,5 @@
 /* AIRBANPLUS Manager offline app shell */
-const CACHE_NAME = "airbanplus-manager-v1.4.29";
+const CACHE_NAME = "airbanplus-manager-1.4.45";
 const APP_SHELL = [
   "./",
   "./index.html",
