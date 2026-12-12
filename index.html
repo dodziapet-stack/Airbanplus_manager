@@ -1229,7 +1229,7 @@ function renderDashboardVisuals(privacy=true){
 function renderDashboardOrderActivity(){
  const m=monthBuckets(),orders=m.map(x=>x.orders),max=Math.max(1,...orders);
  const bars=m.map(x=>`<div class="trendbar-col"><div class="trendbar-value">${x.orders}</div><div class="trendbar" style="height:${Math.max(5,x.orders/max*92)}px"></div><small>${x.label}</small></div>`).join('');
- return `<section class="panel"><div class="panelhead"><h3>Order activity</h3><span class="mini">Last 6 months</span></div><div class="trendbars">${bars}</div></section>`;
+ return `<section class="panel"><div class="panelhead"><h3>Order Volume Trend</h3><span class="mini">Orders created per month · last 6 months</span></div><div class="trendbars">${bars}</div></section>`;
 }
 function toggleDashboardPrivacy(){db.settings.dashboardPrivacy=db.settings.dashboardPrivacy===false;save();render();}
 
@@ -1242,7 +1242,7 @@ function renderLiveOrderPipeline(){
  const states=['Pending','In production','Quality check','Completed','Delivered'];
  const counts=states.map(st=>({st,n:db.orders.filter(o=>o.status===st).length}));
  const max=Math.max(1,...counts.map(x=>x.n));
- return `<section class="panel"><div class="panelhead"><h3>Live order pipeline</h3><span class="mini">Orders moving through each stage</span></div>${counts.map(x=>`<div class="dash-bar"><span>${x.st}</span><div class="dash-track"><span style="width:${x.n/max*100}%"></span></div><b>${x.n}</b></div>`).join('')}</section>`;
+ return `<section class="panel"><div class="panelhead"><h3>Order Summary</h3><span class="mini">Current orders by status</span></div>${counts.map(x=>`<div class="dash-bar"><span>${x.st}</span><div class="dash-track"><span style="width:${x.n/max*100}%"></span></div><b>${x.n}</b></div>`).join('')}</section>`;
 }
 function chooseDashboardInfoTab(mode){
  const allowed=['Operational','Tactical','Analytical','Strategic'];
@@ -1363,7 +1363,7 @@ function renderOwnerDashboard(v){
  if(low.length)attentionItems.push(`<button type="button" class="dash-attention-row" onclick="go('inventory')"><span><strong>Low-stock items</strong><small>Review materials and restock levels</small></span><b>${low.length}</b></button>`);
  const attention=`<section class="panel dash-needs-attention"><div class="panelhead"><div><h3>Needs Attention</h3><p class="mini">Items that may need your intervention</p></div><span class="mini">${attentionItems.length?`${attentionItems.length} alert type${attentionItems.length===1?'':'s'}`:'All clear'}</span></div>${attentionItems.join('')||'<div class="empty">Nothing needs your attention right now. New alerts will appear here when orders, tasks or stock need follow-up.</div>'}</section>`;
  const controlTitle=mode==='Operational'?'Operational Control':modeInfo[mode][0];
- v.innerHTML=`${hero}${safeDashboardSection(()=>renderDashboardVisuals(privacy),'Financial performance')}${safeDashboardSection(renderOrderAnalyticsPreview,'Production summary')}${attention}${safeDashboardSection(renderDashboardOrderActivity,'Order activity')}${dashboardInfoTabs(mode)}${renderLiveOrderPipeline()}<section class="dashboard-control-section"><div class="panelhead"><div><h3>${controlTitle}</h3><p class="mini">${esc(modeInfo[mode][2])}</p></div></div>${body}</section>`;
+ v.innerHTML=`${hero}${safeDashboardSection(renderDashboardOrderActivity,'Order Volume Trend')}${safeDashboardSection(renderLiveOrderPipeline,'Order Summary')}${safeDashboardSection(()=>renderDashboardVisuals(privacy),'Financial performance')}${safeDashboardSection(renderOrderAnalyticsPreview,'Production summary')}${attention}${dashboardInfoTabs(mode)}<section class="dashboard-control-section"><div class="panelhead"><div><h3>${controlTitle}</h3><p class="mini">${esc(modeInfo[mode][2])}</p></div></div>${body}</section>`;
 }
 
 function compactCard(type,id,title,subtitle,amount,meta,searchText){
