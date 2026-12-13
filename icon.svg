@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="112" fill="#14241e"/>
-<rect x="38" y="38" width="436" height="436" rx="92" fill="#d7b46d"/>
-<text x="256" y="300" text-anchor="middle" font-family="Arial,sans-serif" font-size="180" font-weight="800" fill="#14241e">A+</text>
-<text x="256" y="370" text-anchor="middle" font-family="Arial,sans-serif" font-size="38" font-weight="700" letter-spacing="5" fill="#14241e">AIRBAN</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#14241e"/><path d="M116 330V182l140-82 140 82v148h-78V227l-62-37-62 37v103z" fill="#f4f1e9"/><path d="M210 330v-88h92v88" fill="none" stroke="#c9a96a" stroke-width="20" stroke-linejoin="round"/></svg>
