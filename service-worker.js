@@ -1,4 +1,4 @@
-const CACHE_NAME = 'airbanplus-manager-1.5.03';
+const CACHE_NAME = 'airbanplus-manager-1.5.06';
 const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon.svg', './icons/icon-192.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
