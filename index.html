@@ -6,7 +6,7 @@
 <meta content="#14241e" name="theme-color"/>
 <link href="manifest.webmanifest" rel="manifest"/>
 <link href="icons/icon.svg" rel="icon" type="image/svg+xml"/>
-<link href="icons/icon-192.png" rel="apple-touch-icon"/><meta content="AIRBANPLUS Manager" name="application-name"/><meta content="1.5.25-completed-orders-archive-and-customer-notes-fix" name="airbanplus-build"/><meta content="yes" name="apple-mobile-web-app-capable"/><title>AIRBANPLUS Manager · 1.5.25</title>
+<link href="icons/icon-192.png" rel="apple-touch-icon"/><meta content="AIRBANPLUS Manager" name="application-name"/><meta content="1.5.42-left-to-right-stagger" name="airbanplus-build"/><meta content="yes" name="apple-mobile-web-app-capable"/><title>AIRBANPLUS Manager · 1.5.42</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
 <style>
 :root{--bg:#f4f6f3;--panel:#fff;--ink:#17231d;--muted:#68756d;--line:#e3e9e4;--green:#173d2c;--green2:#2e6748;--gold:#c79a45;--red:#b94b43;--shadow:0 8px 26px #14241e0c}
@@ -578,6 +578,17 @@ body.ab-icons-duotone svg{stroke-linecap:round!important;stroke-linejoin:round!i
 .ab-save-toast.error .ab-save-check{background:#c44747}.ab-save-toast.info .ab-save-check{background:var(--accent,#0d7774)}
 .ab-save-toast.loading .ab-save-check{background:var(--accent,#0d7774);animation:abToastPulse .9s ease-in-out infinite alternate}
 @keyframes abToastPulse{to{opacity:.45}}
+
+/* v1.5.38 workflow polish: calm search focus, production progress and stock visibility */
+.compact-list-toolbar .search,.toolbar .search{transition:max-width .24s ease,box-shadow .2s ease,border-color .2s ease;}
+.compact-list-toolbar .search:focus,.toolbar .search:focus{max-width:420px;}
+.production-job-progress i{transition:width .48s cubic-bezier(.2,.7,.25,1);}
+.production-job-progress i[style*="width"]{will-change:width;}
+.inventory-stock-low{border-color:#d9a44a!important;background:color-mix(in srgb,#e8b85e 7%,var(--panel))!important;border-left:4px solid #c58a2d!important;}
+.inventory-stock-low .compact-record-main small:last-child{color:#9a681d;font-weight:750;}
+.inventory-stock-ok{border-left:4px solid transparent;}
+@media(max-width:600px){.compact-list-toolbar .search:focus,.toolbar .search:focus{max-width:100%;}}
+@media(prefers-reduced-motion:reduce){.compact-list-toolbar .search,.toolbar .search,.production-job-progress i{transition:none!important;}}
 </style>
 <style id="invoice-choice-tile-refinement">
 .invoice-choice-tiles{display:grid;grid-template-columns:1fr;gap:8px;margin:12px 0 10px}
@@ -962,6 +973,159 @@ body[data-theme="olive"] #bottomNav .bn-icon{color:inherit!important}
 <style id="v1525-completed-orders">
 #ordersCompletedList{display:grid;gap:12px}.completed-orders-summary{display:grid;gap:3px;padding:13px 14px;border-radius:13px;background:var(--bg);border:1px solid var(--line);margin-bottom:2px}.completed-orders-summary strong{font-size:17px;color:var(--ink)}.completed-orders-summary span{font-size:12px;color:var(--muted)}.completed-orders-list{display:grid;gap:10px}.completed-order-card{border:1px solid var(--line);border-radius:15px;background:var(--panel);padding:11px 12px;min-width:0}.completed-order-open{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:11px;align-items:center;width:100%;padding:0;border:0;background:transparent;color:var(--ink);text-align:left;cursor:pointer;min-width:0}.completed-order-photo{width:64px;height:64px;border-radius:12px;overflow:hidden;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center}.completed-order-photo img{width:100%;height:100%;object-fit:cover}.completed-order-photo .order-record-thumb-placeholder{width:100%;height:100%;display:grid;place-items:center}.completed-order-photo .order-record-thumb-placeholder svg{width:38px;height:38px;opacity:.65}.completed-order-main{display:grid;gap:4px;min-width:0}.completed-order-main>strong{font-size:14px;font-weight:750;overflow-wrap:anywhere}.completed-order-main>span{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.completed-order-main>small{font-size:10px;color:var(--muted)}.completed-order-price{font-size:13px;white-space:nowrap;align-self:start;padding-top:2px}.completed-order-footer{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:10px 0 0;padding:0;width:100%;box-sizing:border-box}.completed-payment{font-size:11px;font-weight:750;padding:5px 9px;border-radius:20px;white-space:nowrap}.completed-payment.paid{background:var(--bg);color:var(--ink)}.completed-payment.outstanding{background:#f9e8e5;color:#8c3e35}.completed-order-actions{display:flex;align-items:center;gap:7px}.completed-make-again{border:1px solid var(--green2);border-radius:22px;background:transparent;color:var(--ink);padding:7px 13px;font:inherit;font-size:11px;font-weight:750;cursor:pointer}.completed-move-wrap{position:relative;display:inline-flex}.completed-move-trigger{width:32px;height:32px;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--ink);font-size:19px;line-height:1;cursor:pointer}.completed-order-move-menu{position:absolute;right:0;bottom:calc(100% + 6px);z-index:30;min-width:190px;padding:5px;border:1px solid var(--line);border-radius:12px;background:var(--panel);box-shadow:0 8px 24px #0002}.completed-order-move-menu[hidden]{display:none}.completed-order-move-menu button{display:block;width:100%;padding:10px;border:0;border-radius:8px;background:transparent;color:var(--ink);text-align:left;font:inherit;font-size:12px;cursor:pointer}.completed-order-move-menu button:hover{background:var(--bg)}@media(max-width:380px){.completed-order-open{grid-template-columns:56px minmax(0,1fr) auto;gap:8px}.completed-order-photo{width:56px;height:56px}.completed-order-footer{margin-left:0}.completed-order-price{font-size:12px}}
 </style>
+
+<style id="airbanplus-premium-motion-v1533">
+/* Premium motion: restrained, fast and respectful of reduced-motion settings. */
+@keyframes abPageEnter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes abCardEnter{from{opacity:0;transform:translateY(12px) scale(.988)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes abNumberPop{0%{opacity:.55;transform:translateY(4px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes abLiveDot{0%,100%{box-shadow:0 0 0 0 rgba(46,139,92,.22)}50%{box-shadow:0 0 0 5px rgba(46,139,92,0)}}
+#view.ab-page-enter{animation:abPageEnter .22s ease-out both}
+#view .panel,#view .stat,#view .ab-kpi,#view .ab-kpi-card,#view .ab-support-item,#view .dashboard-six-month-tile{animation:abCardEnter .34s cubic-bezier(.2,.7,.25,1) both}
+#view .panel:nth-of-type(2){animation-delay:.035s}#view .panel:nth-of-type(3){animation-delay:.07s}#view .panel:nth-of-type(4){animation-delay:.105s}
+#view .ab-kpi-value,#view .ab-card-value,#view .stat .value{animation:abNumberPop .38s ease-out both}
+#view .ab-kpi,#view .ab-kpi-card,#view .stat,#view .panel{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+@media(hover:hover){#view .ab-kpi:hover,#view .ab-kpi-card:hover,#view .stat:hover{transform:translateY(-3px);box-shadow:0 12px 28px #14241e16}#view .panel:hover{box-shadow:0 10px 30px #14241e10}}
+#view button,.nav button,.quick button{transition:transform .16s ease,background-color .16s ease,border-color .16s ease,box-shadow .16s ease}
+#view button:active,.quick button:active{transform:scale(.985)}
+.ab-live-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:10px 13px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--muted);font-size:12px}
+.ab-live-indicator{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:var(--green2)}
+.ab-live-dot{width:8px;height:8px;border-radius:50%;background:#2e9b65;animation:abLiveDot 1.8s ease-out infinite}
+.ab-live-clock{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink)}
+.ab-activity-list{display:grid;gap:0}
+.ab-activity-row{display:flex;align-items:flex-start;gap:11px;padding:10px 0;border-bottom:1px solid var(--line)}.ab-activity-row:last-child{border-bottom:0;padding-bottom:0}
+.ab-activity-icon{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:9px;background:var(--bg);color:var(--green2);font-weight:800}
+.ab-activity-copy{min-width:0;flex:1}.ab-activity-copy strong{display:block;font-size:12px}.ab-activity-copy small{display:block;margin-top:2px;color:var(--muted);font-size:11px;overflow-wrap:anywhere}
+.ab-activity-time{white-space:nowrap;color:var(--muted);font-size:10px}
+@media(max-width:520px){.ab-live-strip{padding:9px 10px}.ab-activity-time{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+
+<style id="airbanplus-live-motion-v1534">
+.ab-live-strip{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.ab-dashboard-greeting{font-size:14px;font-weight:800;color:var(--text)}.ab-live-date{font-size:12px;color:var(--muted)}.ab-live-source{font-size:11px;color:var(--muted)}
+#view .ab-kpi,#view .ab-kpi-card,#view .ab-support-item,#view .dashboard-six-month-tile{animation-duration:.48s}
+#view .ab-kpi:nth-child(2),#view .ab-kpi-card:nth-child(2),#view .ab-support-item:nth-child(2){animation-delay:.055s}#view .ab-kpi:nth-child(3),#view .ab-kpi-card:nth-child(3),#view .ab-support-item:nth-child(3){animation-delay:.11s}#view .ab-kpi:nth-child(4),#view .ab-kpi-card:nth-child(4),#view .ab-support-item:nth-child(4){animation-delay:.165s}
+@keyframes abValueChanged{0%{box-shadow:0 0 0 0 rgba(38,156,114,0)}35%{box-shadow:0 0 0 4px rgba(38,156,114,.16)}100%{box-shadow:0 0 0 0 rgba(38,156,114,0)}}#view .ab-value-changed{animation:abValueChanged .85s ease-out 1}
+@media(prefers-reduced-motion:reduce){#view.ab-page-enter,#view .panel,#view .stat,#view .ab-kpi,#view .ab-kpi-card,#view .ab-support-item,#view .dashboard-six-month-tile,#view .ab-kpi-value,#view .ab-card-value,#view .stat .value{animation:none!important;transition:none!important}#view button{transition:none!important}}
+@media(max-width:640px){.ab-live-strip{gap:7px 10px}.ab-live-source{flex-basis:100%}}
+</style>
+
+<style id="airbanplus-motion-upgrade-v1536">
+/* AIRBANPLUS motion refinement: purposeful, slower and consistent. */
+#view.ab-page-enter{animation:abPageEnter .38s cubic-bezier(.2,.7,.25,1) both}
+#view .panel,#view .stat,#view .ab-kpi,#view .ab-kpi-card,#view .ab-support-item,#view .dashboard-six-month-tile{animation-duration:.62s}
+#view .panel:nth-of-type(2){animation-delay:.07s}#view .panel:nth-of-type(3){animation-delay:.14s}#view .panel:nth-of-type(4){animation-delay:.21s}
+.ab-live-strip.ab-date-only{justify-content:flex-end;margin:0 0 12px;padding:0;border:0;background:transparent;min-height:18px}
+.ab-live-strip.ab-date-only .ab-live-date{font-size:11px;letter-spacing:.1px}
+/* Forms rise gently from the bottom on phones and scale softly on larger screens. */
+#modal.open .dialog{animation:abDialogEnter .34s cubic-bezier(.2,.75,.25,1) both}
+@keyframes abDialogEnter{from{opacity:0;transform:translateY(18px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:600px){#modal.open .dialog{animation:abSheetEnter .38s cubic-bezier(.2,.75,.25,1) both;border-radius:18px 18px 12px 12px}@keyframes abSheetEnter{from{opacity:.8;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}}
+/* Task completion feedback. */
+.todo-detail-checkline{transition:background-color .25s ease,color .25s ease,opacity .25s ease}
+.todo-detail-checkline input[type="checkbox"]{accent-color:#27845d;transition:transform .22s ease}
+.todo-detail-checkline input[type="checkbox"]:checked{transform:scale(1.12)}
+.todo-detail-checkline span{transition:color .25s ease,text-decoration-color .25s ease}
+.todo-detail-checkline.is-complete span{text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:currentColor;opacity:.68}
+.todo-detail-checkline.is-complete{animation:abTaskComplete .32s ease-out both}
+@keyframes abTaskComplete{from{background:rgba(39,132,93,.12)}to{background:transparent}}
+/* Status pills and order cards react smoothly when a workflow status changes. */
+.order-record-card,.completed-order-card,.pill,.completed-payment{transition:background-color .28s ease,border-color .28s ease,box-shadow .28s ease,color .28s ease}
+@keyframes abOrderStatusChanged{0%{box-shadow:0 0 0 0 rgba(39,132,93,0)}35%{box-shadow:0 0 0 4px rgba(39,132,93,.17)}100%{box-shadow:0 0 0 0 rgba(39,132,93,0)}}
+.ab-order-status-changed{animation:abOrderStatusChanged .9s ease-out 1}
+.order-status-menu,.completed-order-move-menu{transform-origin:top right;animation:abMenuEnter .16s ease-out both}
+@keyframes abMenuEnter{from{opacity:0;transform:translateY(-4px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+/* Native expandable panels disclose content without abrupt jumps. */
+#view details>summary{cursor:pointer;transition:color .2s ease}
+#view details[open]>summary{color:var(--green2)}
+#view details .todo-detail-checkline{animation:abCardEnter .28s ease both}
+/* Save toast enters and exits with a little more breathing room. */
+.ab-save-toast{transition:opacity .28s ease,transform .32s cubic-bezier(.2,.7,.25,1)}
+@media(prefers-reduced-motion:reduce){#modal.open .dialog,#view details .todo-detail-checkline,.todo-detail-checkline.is-complete,.ab-order-status-changed{animation:none!important}.todo-detail-checkline,.todo-detail-checkline input[type="checkbox"],.todo-detail-checkline span{transition:none!important}}
+</style>
+
+<style id="airbanplus-seamless-page-motion-v1537">
+/* Page changes should feel immediate: avoid fading/sliding the whole old page away. */
+#view.ab-page-enter{animation:none!important}
+/* Keep staggered entrance effects on the dashboard only; other sections render immediately. */
+#view:not(.ab-dashboard-view) .panel,
+#view:not(.ab-dashboard-view) .stat,
+#view:not(.ab-dashboard-view) .ab-kpi,
+#view:not(.ab-dashboard-view) .ab-kpi-card,
+#view:not(.ab-dashboard-view) .ab-support-item,
+#view:not(.ab-dashboard-view) .dashboard-six-month-tile{animation:none!important;}
+#view.ab-dashboard-view .panel,
+#view.ab-dashboard-view .stat,
+#view.ab-dashboard-view .ab-kpi,
+#view.ab-dashboard-view .ab-kpi-card,
+#view.ab-dashboard-view .ab-support-item,
+#view.ab-dashboard-view .dashboard-six-month-tile{animation:abCardEnter .48s cubic-bezier(.2,.7,.25,1) both;}
+#view.ab-dashboard-view .panel:nth-of-type(2){animation-delay:.035s}
+#view.ab-dashboard-view .panel:nth-of-type(3){animation-delay:.07s}
+#view.ab-dashboard-view .panel:nth-of-type(4){animation-delay:.105s}
+@media(prefers-reduced-motion:reduce){#view.ab-dashboard-view .panel,#view.ab-dashboard-view .stat,#view.ab-dashboard-view .ab-kpi,#view.ab-dashboard-view .ab-kpi-card,#view.ab-dashboard-view .ab-support-item,#view.ab-dashboard-view .dashboard-six-month-tile{animation:none!important}}
+</style>
+
+<style id="airbanplus-dashboard-counter-smoothing-v1548">
+/* Keep the original count-up, but prevent the text-pop and card entrance effects from flashing during refresh. */
+#view .ab-kpi-value,#view .ab-card-value,#view .stat .value{animation:none!important;}
+#view.ab-dashboard-refresh .panel,
+#view.ab-dashboard-refresh .stat,
+#view.ab-dashboard-refresh .ab-kpi,
+#view.ab-dashboard-refresh .ab-kpi-card,
+#view.ab-dashboard-refresh .ab-support-item,
+#view.ab-dashboard-refresh .dashboard-six-month-tile{animation:none!important;}
+@media(prefers-reduced-motion:reduce){#view .ab-kpi-value,#view .ab-card-value,#view .stat .value{animation:none!important;transition:none!important}}
+</style>
+
+<style id="airbanplus-dashboard-money-layout-v1550">
+/* Reserve a consistent currency row so growing figures never reflow their KPI cards. */
+#view .ab-kpi-value:has(.ab-money-number),#view .ab-card-value:has(.ab-money-number){display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:2px;min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;}
+#view .ab-money-currency{display:block;font-size:.66em;line-height:1.05;font-weight:700;letter-spacing:0;white-space:nowrap;}
+#view .ab-money-number{display:block;max-width:100%;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:1.12;}
+#view .ab-kpi-value:has(.ab-money-number) .ab-money-number{font-size:clamp(11px,3.1vw,15px);letter-spacing:-.35px;}
+#view .ab-card-value:has(.ab-money-number) .ab-money-number{font-size:clamp(12px,1.55vw,18px);letter-spacing:-.35px;}
+@media(prefers-reduced-motion:reduce){#view .ab-money-number{transition:none!important;}}
+</style>
+
+<style id="airbanplus-sidebar-opening-motion-v1">
+/* Sidebar drawer: slightly quicker panel and bottom-to-top row reveal. */
+@media(max-width:720px){
+  #sidebar{transition:transform 180ms ease-out!important}
+  #sidebar.drawer-items-entering #nav>*{
+    animation:abSidebarItemEnter 160ms ease-out var(--ab-sidebar-item-delay,50ms) both;
+  }
+  #sidebar.drawer-items-hidden #nav>*{
+    opacity:0!important;
+    transform:translateX(-24px)!important;
+    animation:none!important;
+    transition:none!important;
+  }
+}
+@keyframes abSidebarItemEnter{
+  from{opacity:0;transform:translateX(-24px)}
+  to{opacity:1;transform:translateX(0)}
+}
+@media(prefers-reduced-motion:reduce){
+  #sidebar,#sidebar #nav>*{animation:none!important;transition:none!important}
+  #sidebar.drawer-items-hidden #nav>*{opacity:1!important;transform:none!important}
+}
+</style>
+
+<style id="airbanplus-connected-sidebar-navigation-v1">
+/* Connected active tab: the selected row meets the sidebar's outer edge,
+   echoing the supplied reference without the oversized white rail. */
+#sidebar{--ab-nav-active:var(--panel,#fff)}
+#sidebar #nav>button{position:relative;isolation:isolate;transition:color .22s ease,background-color .22s ease, border-radius .22s ease}
+#sidebar #nav>button:before{content:"";position:absolute;z-index:-1;inset:0 -10px 0 0;border-radius:11px 0 0 11px;background:transparent;transition:background-color .26s ease,border-radius .26s ease}
+#sidebar #nav>button.active{background:transparent!important;color:var(--ink,#17231d)!important;border-radius:11px 0 0 11px}
+#sidebar #nav>button.active:before{background:var(--ab-nav-active);border-radius:11px 0 0 11px}
+#sidebar #nav>button.active:after{content:"";position:absolute;z-index:-1;top:0;bottom:0;right:-10px;width:10px;background:var(--ab-nav-active);border-radius:0 7px 7px 0}
+#sidebar #nav>button.active .ico{color:var(--accent,var(--warm))!important}
+#sidebar #nav>button:hover:not(.active){background:color-mix(in srgb,var(--sideHover,#294536) 72%,transparent);}
+@media(max-width:720px){#sidebar{transition:transform .24s cubic-bezier(.2,.7,.25,1)}#sidebar #nav>button.active:after{right:-10px}}
+@media(prefers-reduced-motion:reduce){#sidebar,#sidebar #nav>button,#sidebar #nav>button:before{transition:none!important}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -1114,7 +1278,7 @@ function chooseTheme(t){if(!APP_THEMES[t])return;db.settings.appearanceTheme=t;s
 abApplyPersonalAppearance();render();}
 applyTheme();
 abApplyPersonalAppearance();
-const save=()=>{abCaptureAuditChanges();const savedAt=new Date().toISOString();db.__airbanplusSavedAt=savedAt;try{localStorage.setItem(KEY,JSON.stringify(db));}catch(e){console.warn('AIRBANPLUS recovery mirror could not be updated:',e);$('#storageLabel').textContent='Local storage warning';}$('#storageLabel').textContent='Saving locally…';if(AIRBANPLUS_IDB.db){const pending=(AIRBANPLUS_IDB.queue||Promise.resolve()).then(()=>abPersist()).then(()=>{$('#storageLabel').textContent='Saved offline · '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});});AIRBANPLUS_IDB.queue=pending.catch(err=>{$('#storageLabel').textContent='Local save warning';AIRBANPLUS_IDB.lastError=err;console.error('AIRBANPLUS save failed:',err);});return pending.catch(err=>{console.warn('IndexedDB save failed; recovery copy remains in local storage when available.',err);return false;});}$('#storageLabel').textContent='Saved to device fallback · '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});return Promise.resolve();};
+const save=()=>{abCaptureAuditChanges();if(page==='dashboard'&&!window.__abDashboardRefreshQueued){window.__abDashboardRefreshQueued=true;requestAnimationFrame(()=>{window.__abDashboardRefreshQueued=false;if(page==='dashboard')renderOwnerDashboard($('#view'));});}const savedAt=new Date().toISOString();db.__airbanplusSavedAt=savedAt;try{localStorage.setItem(KEY,JSON.stringify(db));}catch(e){console.warn('AIRBANPLUS recovery mirror could not be updated:',e);$('#storageLabel').textContent='Local storage warning';}$('#storageLabel').textContent='Saving locally…';if(AIRBANPLUS_IDB.db){const pending=(AIRBANPLUS_IDB.queue||Promise.resolve()).then(()=>abPersist()).then(()=>{$('#storageLabel').textContent='Saved offline · '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});});AIRBANPLUS_IDB.queue=pending.catch(err=>{$('#storageLabel').textContent='Local save warning';AIRBANPLUS_IDB.lastError=err;console.error('AIRBANPLUS save failed:',err);});return pending.catch(err=>{console.warn('IndexedDB save failed; recovery copy remains in local storage when available.',err);return false;});}$('#storageLabel').textContent='Saved to device fallback · '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});return Promise.resolve();};
 const money=n=>(db.settings.currency||'GH₵')+' '+Number(n||0).toLocaleString('en-GH',{minimumFractionDigits:2,maximumFractionDigits:2});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -1125,9 +1289,10 @@ const names={dashboard:'Dashboard',orders:'Orders',production:'Production',custo
 let page='dashboard',editing=null,activeForm=null;
 let catalogueQuery='', catalogueCategory='All', catalogueSelected=null;
 $('#today').textContent=new Date().toLocaleDateString('en-GH',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
-function setDrawer(open){const side=$('#sidebar'),backdrop=$('#drawerBackdrop'),more=$('#moreNavBtn');if(!side||!backdrop)return;side.classList.toggle('show',open);backdrop.classList.toggle('open',open);backdrop.setAttribute('aria-hidden',String(!open));if(more)more.setAttribute('aria-expanded',String(open));}
+(()=>{const nav=$('#nav');if(!nav)return;const items=[...nav.children],last=items.length-1;items.forEach((item,index)=>item.style.setProperty('--ab-sidebar-item-delay',(50+(last-index)*18)+'ms'));})();
+function setDrawer(open){const side=$('#sidebar'),backdrop=$('#drawerBackdrop'),more=$('#moreNavBtn');if(!side||!backdrop)return;const mobile=window.matchMedia('(max-width:720px)').matches;if(open){if(mobile){side.classList.remove('drawer-items-hidden');side.classList.remove('drawer-items-entering');}side.classList.toggle('show',true);if(mobile&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){requestAnimationFrame(()=>requestAnimationFrame(()=>{if(side.classList.contains('show'))side.classList.add('drawer-items-entering');}));}}else{if(mobile){side.classList.remove('drawer-items-entering');if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)side.classList.add('drawer-items-hidden');else side.classList.remove('drawer-items-hidden');}side.classList.toggle('show',false);}backdrop.classList.toggle('open',open);backdrop.setAttribute('aria-hidden',String(!open));if(more)more.setAttribute('aria-expanded',String(open));}
 
-function go(p){if(page==='catalogue'&&p!=='catalogue')window.catalogueScrollY=window.scrollY;const restoreCatalogueY=p==='catalogue'?(window.catalogueScrollY||0):null;page=p;$('#topTitle').textContent=names[p];$$('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));$$('#bottomNav [data-main-page]').forEach(b=>b.classList.toggle('active',b.dataset.mainPage===p));$('#moreNavBtn').classList.toggle('active',!['dashboard','orders','calendar','invoices'].includes(p));setDrawer(false);render();if(p==='catalogue')requestAnimationFrame(()=>window.scrollTo(0,restoreCatalogueY));}
+function go(p){if(p==='dashboard'&&page!=='dashboard')window.__abDashboardNumberSnapshot=[];if(page==='catalogue'&&p!=='catalogue')window.catalogueScrollY=window.scrollY;const restoreCatalogueY=p==='catalogue'?(window.catalogueScrollY||0):null;page=p;$('#topTitle').textContent=names[p];$$('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));$$('#bottomNav [data-main-page]').forEach(b=>b.classList.toggle('active',b.dataset.mainPage===p));$('#moreNavBtn').classList.toggle('active',!['dashboard','orders','calendar','invoices'].includes(p));setDrawer(false);render();if(p==='catalogue')requestAnimationFrame(()=>window.scrollTo(0,restoreCatalogueY));}
 $('#bottomNav').addEventListener('click',e=>{const b=e.target.closest('[data-main-page]');if(b){go(b.dataset.mainPage);return;}if(e.target.closest('#moreNavBtn'))setDrawer(!$('#sidebar').classList.contains('show'));});
 $('#drawerBackdrop').addEventListener('click',()=>setDrawer(false));
 $('#nav').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b)go(b.dataset.page)});
@@ -1183,8 +1348,10 @@ document.addEventListener('click',e=>{if(!e.target.closest('#universalFabWrap'))
 const modalFabObserver=new MutationObserver(()=>document.body.classList.toggle('modal-open',!!document.querySelector('.modal.open')));
 modalFabObserver.observe(document.getElementById('modal'),{attributes:true,attributeFilter:['class']});
 function render(){
+ if(page!=='dashboard'){window.__abDashboardHasRendered=false;window.__abDashboardNumberSnapshot=[];}
  updateNotificationBadges();
  const v=$('#view');
+ if(v){v.classList.remove('ab-page-enter');v.classList.toggle('ab-dashboard-view',page==='dashboard');}
  if(page==='dashboard'){renderOwnerDashboard(v);
  }else if(page==='orders')renderOrders(v);
  else if(page==='invoices')renderInvoices(v);
@@ -1341,9 +1508,15 @@ function renderDashboardOrderActivity(){
 }
 function toggleDashboardPrivacy(){db.settings.dashboardPrivacy=db.settings.dashboardPrivacy===false;save();render();}
 
+function dashboardValueMarkup(value){
+ const raw=String(value??'');
+ const match=raw.match(/^(.+?)\s+(-?[\d,]+(?:\.\d+)?)$/);
+ if(!match)return raw;
+ return `<span class="ab-money-currency">${esc(match[1])}</span><span class="ab-money-number">${esc(match[2])}</span>`;
+}
 function dashboardKpiMarkup(layout,items){
- if(layout==='connected')return `<div class="ab-chain">${items.map((x,i)=>`<div class="ab-kpi"><div class="ab-kpi-icon">${x.icon}</div><div class="ab-kpi-value">${x.value}</div><div class="ab-kpi-label">${x.label}</div></div>`).join('')}</div>`;
- return `<div class="ab-kpi-set layout-${layout}">${items.map(x=>`<div class="ab-kpi-card"><div class="ab-card-icon">${x.icon}</div><div class="ab-card-main"><div><div class="ab-card-top">${x.label}</div><div class="ab-card-foot">${x.note||'Business overview'}</div></div><div class="ab-card-value">${x.value}</div></div></div>`).join('')}</div>`;
+ if(layout==='connected')return `<div class="ab-chain">${items.map((x,i)=>`<div class="ab-kpi"><div class="ab-kpi-icon">${x.icon}</div><div class="ab-kpi-value">${dashboardValueMarkup(x.value)}</div><div class="ab-kpi-label">${x.label}</div></div>`).join('')}</div>`;
+ return `<div class="ab-kpi-set layout-${layout}">${items.map(x=>`<div class="ab-kpi-card"><div class="ab-card-icon">${x.icon}</div><div class="ab-card-main"><div><div class="ab-card-top">${x.label}</div><div class="ab-card-foot">${x.note||'Business overview'}</div></div><div class="ab-card-value">${dashboardValueMarkup(x.value)}</div></div></div>`).join('')}</div>`;
 }
 function chooseDashboardLayout(layout){const allowed=['connected','rect','row','soft','list'];if(!allowed.includes(layout))return;db.settings.dashboardLayout=layout;save();render();}
 function renderLiveOrderPipeline(){
@@ -1413,7 +1586,122 @@ function safeDashboardSection(renderFn,label){
  catch(error){console.error('AIRBANPLUS dashboard section failed:',label,error);return `<section class="panel"><div class="panelhead"><h3>${esc(label)}</h3></div><div class="empty">This section could not be loaded. Your records have not been changed; refresh the app and try again.</div></section>`;}
 }
 
+function abDashboardLiveStrip(){
+ const date=new Date().toLocaleDateString('en-GH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ return `<div class="ab-live-strip ab-date-only"><span class="ab-live-date">${esc(date)}</span></div>`;
+}
+function abDashboardActivity(){
+ const rows=(Array.isArray(db.auditLog)?db.auditLog:[]).slice().sort((a,b)=>String(b.at||'').localeCompare(String(a.at||''))).slice(0,6);
+ const iconFor=a=>a.action==='Created'?'+':a.action==='Deleted'?'−':a.entity==='invoices'||a.entity==='receipts'?'₵':a.entity==='jobcards'?'⚒':a.entity==='orders'?'◷':'•';
+ const labelFor=a=>`${a.entityLabel||a.entity||'Business record'} ${String(a.action||'updated').toLowerCase()}`;
+ const timeFor=a=>{const d=new Date(a.at||'');return Number.isNaN(d.getTime())?'Recently':d.toLocaleTimeString('en-GH',{hour:'2-digit',minute:'2-digit'});};
+ const html=rows.map(a=>`<div class="ab-activity-row"><span class="ab-activity-icon" aria-hidden="true">${iconFor(a)}</span><span class="ab-activity-copy"><strong>${esc(labelFor(a))}</strong><small>${esc(a.summary||a.entityLabel||'A business record was updated')}</small></span><time class="ab-activity-time">${esc(timeFor(a))}</time></div>`).join('');
+ return `<section class="panel ab-live-activity"><div class="panelhead"><div><h3>Live business activity</h3><p class="mini">Latest changes recorded in this workspace</p></div><button class="btn small" type="button" onclick="go('audit')">Activity history</button></div><div class="ab-activity-list">${html||'<div class="empty">Your latest orders, payments, production and stock changes will appear here as you record them.</div>'}</div></section>`;
+}
+function abStartDashboardClock(){
+ // Greeting and date are rendered once; intentionally no ticking clock.
+}
+function abAnimateDashboard(){
+ const root=document.getElementById('view');if(!root||page!=='dashboard')return;
+ const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const numberNodes=[...root.querySelectorAll('.ab-kpi-value .ab-money-number,.ab-card-value .ab-money-number,.ab-kpi-value:not(:has(.ab-money-number)),.ab-card-value:not(:has(.ab-money-number)),.ab-support-item b,.dashboard-six-month-tile strong,.trendbar-value,.dash-bar>b,.dash-attention-row>b,.order-analytics-kpi strong')];
+ const snapshot=numberNodes.map(el=>el.textContent.trim());
+ const previous=window.__abDashboardNumberSnapshot||[];
+ if(!reduce){
+  numberNodes.forEach((el,index)=>{
+   const original=snapshot[index];
+   if(!original||/[•—]/.test(original))return;
+   const match=original.match(/-?\d[\d,]*(?:\.\d+)?/);if(!match)return;
+   const raw=match[0],target=Number(raw.replace(/,/g,''));
+   if(!Number.isFinite(target)||Math.abs(target)>1e12)return;
+   const prefix=original.slice(0,match.index),suffix=original.slice(match.index+raw.length);
+   const decimals=(raw.split('.')[1]||'').length;
+   const format=n=>n.toLocaleString('en-GH',{minimumFractionDigits:decimals,maximumFractionDigits:decimals});
+   const priorText=previous[index];
+   // Do not restart an unchanged figure on every dashboard render.
+   if(priorText===original)return;
+   const priorMatch=typeof priorText==='string'?priorText.match(/-?\d[\d,]*(?:\.\d+)?/):null;
+   const parsedStart=priorMatch?Number(priorMatch[0].replace(/,/g,'')):0;
+   const from=Number.isFinite(parsedStart)?parsedStart:0;
+   // Avoid the competing number-pop animation while the digits are changing.
+   el.style.animation='none';
+   el.textContent=prefix+format(from)+suffix;
+   const duration=2250;
+   const started=performance.now();
+   const tick=now=>{
+    const progress=Math.min(1,(now-started)/duration);
+    const eased=progress<.5?4*progress*progress*progress:1-Math.pow(-2*progress+2,3)/2;
+    el.textContent=prefix+format(from+(target-from)*eased)+suffix;
+    if(progress<1)requestAnimationFrame(tick);else el.textContent=original;
+   };
+   requestAnimationFrame(tick);
+  });
+  numberNodes.forEach((el,i)=>{
+   if(previous[i]!==undefined&&previous[i]!==snapshot[i]){
+    const card=el.closest('.ab-kpi,.ab-kpi-card,.ab-support-item,.dashboard-six-month-tile,.panel,.dash-bar,.order-analytics-kpi');
+    if(card){card.classList.remove('ab-value-changed');requestAnimationFrame(()=>card.classList.add('ab-value-changed'));}
+   }
+  });
+ }
+ window.__abDashboardNumberSnapshot=snapshot;
+ if(reduce)return;
+ // Card entrance is handled by CSS on initial dashboard entry only; do not restart it on data refresh.
+ // Draw every SVG revenue/expense line once the dashboard DOM is laid out.
+ const drawCharts=()=>{
+  root.querySelectorAll('svg polyline,svg path.ab-chart-line').forEach((line,i)=>{
+   try{
+    const length=line.getTotalLength();if(!length)return;
+    line.style.strokeDasharray=`${length}`;
+    line.style.strokeDashoffset=`${length}`;
+    line.style.transition='none';
+    void line.getBoundingClientRect();
+    requestAnimationFrame(()=>{
+     line.style.transition=`stroke-dashoffset 1.7s cubic-bezier(.2,.7,.25,1) ${i*180}ms`;
+     line.style.strokeDashoffset='0';
+    });
+   }catch(e){/* Unsupported SVG geometry: leave the chart visible. */}
+  });
+ };
+ const chart=root.querySelector('.privacy-chart-panel, .trend-kpis + .split, .trendbars');
+ if(chart&&'IntersectionObserver'in window){
+  const observer=new IntersectionObserver(entries=>{
+   if(entries.some(entry=>entry.isIntersecting)){drawCharts();observer.disconnect();}
+  },{threshold:.05});
+  observer.observe(chart);
+ }else drawCharts();
+ // Animate vertical columns by growing their height from the baseline.
+ root.querySelectorAll('.trendbar').forEach((bar,i)=>{
+  const target=bar.style.height||`${bar.getBoundingClientRect().height}px`;
+  bar.style.height='0px';bar.style.minHeight='0';bar.style.transition='none';
+  void bar.getBoundingClientRect();
+  requestAnimationFrame(()=>{
+   bar.style.transition=`height 1.45s cubic-bezier(.2,.7,.25,1) ${Math.min(i*90,630)}ms`;
+   bar.style.height=target;
+  });
+ });
+ // Fill horizontal progress bars from zero, including production analytics.
+ root.querySelectorAll('.dash-track>span,.progress>span,.compare-track>span,.order-analytics-track>i').forEach((bar,i)=>{
+  const target=bar.style.width;if(!target)return;
+  bar.style.width='0%';bar.style.transition='none';void bar.getBoundingClientRect();
+  requestAnimationFrame(()=>{
+   bar.style.transition=`width 1.55s cubic-bezier(.2,.7,.25,1) ${Math.min(i*45,360)}ms`;
+   bar.style.width=target;
+  });
+ });
+ // Circular indicators (when present in a dashboard layout) fill their SVG arc.
+ root.querySelectorAll('.ab-progress-ring circle[stroke-dasharray],circle.ab-progress-ring[stroke-dasharray]').forEach(circle=>{
+  const total=circle.getAttribute('stroke-dasharray');if(!total)return;
+  const parts=total.split(/[ ,]+/).map(Number),circ=parts[0];if(!Number.isFinite(circ)||circ<=0)return;
+  const offset=circle.getAttribute('stroke-dashoffset')||'0';
+  circle.style.transition='none';circle.style.strokeDashoffset=String(circ);
+  void circle.getBoundingClientRect();
+  requestAnimationFrame(()=>{circle.style.transition='stroke-dashoffset 1.8s cubic-bezier(.2,.7,.25,1)';circle.style.strokeDashoffset=offset;});
+ });
+}
 function renderOwnerDashboard(v){
+ const dashboardRefresh=window.__abDashboardHasRendered===true;
+ v.classList.toggle('ab-dashboard-refresh',dashboardRefresh);
+ window.__abDashboardHasRendered=true;
  if(!['connected','rect','row','soft','list'].includes(db.settings.dashboardLayout))db.settings.dashboardLayout='soft';
  if(db.settings.dashboardPrivacy===undefined)db.settings.dashboardPrivacy=true;
  const privacy=db.settings.dashboardPrivacy!==false;
@@ -1472,11 +1760,22 @@ function renderOwnerDashboard(v){
  const attention=`<section class="panel dash-needs-attention"><div class="panelhead"><div><h3>Needs Attention</h3><p class="mini">Items that may need your intervention</p></div><span class="mini">${attentionItems.length?`${attentionItems.length} alert type${attentionItems.length===1?'':'s'}`:'All clear'}</span></div>${attentionItems.join('')||'<div class="empty">Nothing needs your attention right now. New alerts will appear here when orders, tasks or stock need follow-up.</div>'}</section>`;
  const controlTitle=mode==='Operational'?'Operational Control':modeInfo[mode][0];
  v.innerHTML=`${hero}${safeDashboardSection(renderDashboardOrderActivity,'Order Volume Trend')}${safeDashboardSection(renderLiveOrderPipeline,'Order Summary')}${safeDashboardSection(()=>renderDashboardVisuals(privacy),'Financial performance')}${safeDashboardSection(renderOrderAnalyticsPreview,'Production summary')}${attention}${dashboardInfoTabs(mode)}<section class="dashboard-control-section"><div class="panelhead"><div><h3>${controlTitle}</h3><p class="mini">${esc(modeInfo[mode][2])}</p></div></div>${body}</section>`;
+ requestAnimationFrame(abAnimateDashboard);
 }
 
 function compactCard(type,id,title,subtitle,amount,meta,searchText){
- return `<button class="compact-record-card" type="button" data-search="${esc(String(searchText||'').toLowerCase())}" onclick="openRecordDetail('${type}','${id}')"><span class="compact-record-icon">${type==='orders'?'◷':type==='customers'?'♙':type==='inventory'?'▦':type==='transactions'?'₵':type==='tasks'?'✓':type==='team'?'♧':'▤'}</span><span class="compact-record-main"><strong>${esc(title||'Untitled')}</strong><small>${esc(subtitle||'')}</small><small class="compact-record-meta">${esc(meta||'')}</small></span><span class="compact-record-end">${amount?`<strong>${esc(amount)}</strong>`:''}<span class="compact-record-chevron">›</span></span></button>`;
+ const icon=type==='orders'?'◷':type==='customers'?'♙':type==='inventory'?'▦':type==='transactions'?'₵':type==='tasks'?'✓':type==='team'?'♧':'▤';
+ if(['inventory','suppliers'].includes(type))return `<article class="compact-record-card ab-menu-card" data-search="${esc(String(searchText||'').toLowerCase())}"><button class="ab-record-open" type="button" onclick="openRecordDetail('${type}','${id}')"><span class="compact-record-icon">${icon}</span><span class="compact-record-main"><strong>${esc(title||'Untitled')}</strong><small>${esc(subtitle||'')}</small><small class="compact-record-meta">${esc(meta||'')}</small></span><span class="compact-record-end">${amount?`<strong>${esc(amount)}</strong>`:''}<span class="compact-record-chevron">›</span></span></button>${recordOverflowMenu(type,id)}</article>`;
+ return `<button class="compact-record-card" type="button" data-search="${esc(String(searchText||'').toLowerCase())}" onclick="openRecordDetail('${type}','${id}')"><span class="compact-record-icon">${icon}</span><span class="compact-record-main"><strong>${esc(title||'Untitled')}</strong><small>${esc(subtitle||'')}</small><small class="compact-record-meta">${esc(meta||'')}</small></span><span class="compact-record-end">${amount?`<strong>${esc(amount)}</strong>`:''}<span class="compact-record-chevron">›</span></span></button>`;
 }
+function recordOverflowMenu(type,id){return `<span class="ab-overflow-wrap"><button type="button" class="ab-overflow-trigger" aria-label="More actions" aria-haspopup="true" onclick="event.stopPropagation();toggleRecordOverflow(this)">⋮</button><span class="ab-overflow-menu"><button type="button" onclick="event.stopPropagation();closeRecordOverflow();editRecord('${type}','${id}')"><i class="ti ti-pencil"></i> Edit</button><button type="button" class="menu-delete" onclick="event.stopPropagation();closeRecordOverflow();removeRecord('${type}','${id}')"><i class="ti ti-trash"></i> Delete</button></span></span>`;}
+function toggleRecordOverflow(btn){const wrap=btn.closest('.ab-overflow-wrap');const menu=wrap?.querySelector('.ab-overflow-menu');if(!menu)return;const wasOpen=menu.classList.contains('open')&&menu.__abMenuTrigger===btn;closeRecordOverflow();if(wasOpen){btn.setAttribute('aria-expanded','false');return;}const rect=btn.getBoundingClientRect();const placeholder=document.createComment('record-menu-position');menu.parentNode.insertBefore(placeholder,menu);menu.__abMenuPlaceholder=placeholder;menu.__abMenuTrigger=btn;btn.setAttribute('aria-expanded','true');document.body.appendChild(menu);menu.classList.add('open','ab-overflow-menu-portal');const width=Math.max(174,menu.offsetWidth||174),height=menu.offsetHeight||120;const left=Math.max(8,Math.min(window.innerWidth-width-8,rect.right-width));const below=window.innerHeight-rect.bottom;const top=below>=height+8?rect.bottom+4:Math.max(8,rect.top-height-4);menu.style.left=left+'px';menu.style.top=top+'px';}
+function closeRecordOverflow(){document.querySelectorAll('.ab-overflow-menu.open').forEach(m=>{m.classList.remove('open','ab-overflow-menu-portal');m.style.left='';m.style.top='';const trigger=m.__abMenuTrigger;if(trigger)trigger.setAttribute('aria-expanded','false');const p=m.__abMenuPlaceholder;if(p&&p.parentNode){p.parentNode.insertBefore(m,p);p.remove();}delete m.__abMenuPlaceholder;delete m.__abMenuTrigger;});}
+document.addEventListener('click',e=>{if(!e.target.closest('.ab-overflow-wrap')&&!e.target.closest('.ab-overflow-menu'))closeRecordOverflow();});
+/* Close overflow menus as soon as the user scrolls any page or scrollable panel. */
+window.addEventListener('scroll',closeRecordOverflow,true);
+window.addEventListener('wheel',e=>{if(document.querySelector('.ab-overflow-menu.open'))closeRecordOverflow();},{passive:true});
+window.addEventListener('touchmove',e=>{if(document.querySelector('.ab-overflow-menu.open'))closeRecordOverflow();},{passive:true});
 function compactListToolbar(id,placeholder){return `<div class="compact-list-toolbar"><input class="search" placeholder="${placeholder||'Search...'}" oninput="filterCompactCards(this,'${id}')"></div>`;}
 function filterCompactCards(input,id){const q=input.value.toLowerCase();document.querySelectorAll(`#${id} .compact-record-card`).forEach(c=>c.hidden=!c.dataset.search.includes(q));}
 function abIsInternalField(key){return /^_/.test(String(key))||/^(?:deviceId|syncStatus|deletedAt|idempotencyKey|changeId|entityId|eventId|version|schemaVersion|updatedAt|createdAt|lastSyncedAt|syncError|syncToken)$/i.test(String(key));}
@@ -1601,6 +1900,7 @@ function isOrderCompleted(order){
  return terminalStatuses.includes(getOrderDisplayStatus(order));
 }
 function toggleOrderStatusMenu(id){const menu=document.getElementById('orderStatusMenu_'+id);if(!menu)return;const wasOpen=!menu.hidden;closeOrderStatusMenus();if(!wasOpen){menu.hidden=false;const card=menu.closest('.order-record-card');if(card)card.classList.add('status-menu-open');}}
+function abPulseOrderCard(id){requestAnimationFrame(()=>{const card=[...document.querySelectorAll('[data-order-id]')].find(el=>el.dataset.orderId===String(id));if(card){card.classList.remove('ab-order-status-changed');void card.offsetWidth;card.classList.add('ab-order-status-changed');}});}
 function closeOrderStatusMenus(){document.querySelectorAll('.order-status-menu').forEach(x=>x.hidden=true);document.querySelectorAll('.order-record-card.status-menu-open').forEach(x=>x.classList.remove('status-menu-open'));document.querySelectorAll('.order-status-wrap [aria-expanded="true"]').forEach(x=>x.setAttribute('aria-expanded','false'));}
 function toggleItemStatusMenu(orderId,itemId){const menu=document.getElementById('itemStatusMenu_'+orderId+'_'+itemId);if(!menu)return;const wasOpen=!menu.hidden;closeOrderStatusMenus();if(!wasOpen)menu.hidden=false;}
 async function changeOrderStatus(id,nextStatus){
@@ -1615,7 +1915,7 @@ async function changeOrderStatus(id,nextStatus){
  if(Array.isArray(order.items))order.items=order.items.map(item=>{const history=Array.isArray(item.statusHistory)?item.statusHistory.slice():[];if(String(item.status||previous)!==String(nextStatus))history.push({from:item.status||previous,status:nextStatus,at:new Date().toISOString()});return {...item,status:nextStatus,statusHistory:history};});
  order.statusHistory=Array.isArray(order.statusHistory)?order.statusHistory:[];
  order.statusHistory.push({from:previous,status:nextStatus,at:new Date().toISOString()});
- try{await save();renderOrders($('#view'));abShowSaveToast('Order status updated successfully.');}
+ try{await save();renderOrders($('#view'));abPulseOrderCard(id);abShowSaveToast('Order status updated successfully.');}
  catch(err){order.status=previous;if(previousItems)order.items=previousItems;alert('The status could not be saved. The previous status has been restored. '+(err?.message||''));renderOrders($('#view'));}
 }
 async function changeOrderItemStatus(orderId,itemId,nextStatus){
@@ -1703,7 +2003,7 @@ function renderOrders(v){
   const createdAt=o.created?new Date(o.created):null;const waitingDays=createdAt&&!Number.isNaN(createdAt.getTime())?Math.max(0,Math.floor((Date.now()-createdAt.getTime())/86400000)):null;
   const linkedInvoices=invoicesForOrder(o.id),balance=linkedInvoices.reduce((sum,inv)=>sum+Math.max(0,Number(inv.total||0)-Number(inv.paid||0)),0),balanceLabel=linkedInvoices.length?money(balance):'Not invoiced';
   const readyMeta=isReady?`<small class="ready-order-meta">Waiting ${waitingDays===null?'—':waitingDays+' day'+(waitingDays===1?'':'s')} · Balance ${esc(balanceLabel)}</small><button type="button" class="ready-collect-action" onclick="event.stopPropagation();changeOrderStatus('${esc(o.id)}','Collected')">✓ Mark as Collected</button>`:'';
-  return `<article class="compact-record-card order-record-card" data-search="${esc(`${o.orderNo||''} ${orderCustomer(o)} ${shoe} ${status}`.toLowerCase())}"><div class="order-record-open">${thumbnailMarkup}<span class="compact-record-main"><button type="button" class="customer-name-link" onclick="openCustomerOrderHistory('${esc(customerId)}','${esc(orderCustomer(o)).replace(/'/g,'&#39;')}')">${esc(orderCustomer(o)||'Customer not set')}</button><button type="button" class="order-shoe-link" onclick="openRecordDetail('orders','${o.id}')">${esc(shoe)}</button><small class="compact-record-meta">${orderItems.map(it=>Number(it.quantity||1)>=2?quantityDisplay(it.quantity):'').filter(Boolean).join(' ')}</small><small class="compact-record-meta">${esc(o.orderNo||'')} · ${orderItems.length} item${orderItems.length===1?'':'s'} · Due ${esc(o.due||'—')}</small><div class="order-status-line">${statusControl}</div>${readyMeta}</span><span class="compact-record-end">${o.price!==undefined&&o.price!==''?`<strong>${esc(money(o.price))}</strong>`:''}<button type="button" class="compact-record-chevron" onclick="openRecordDetail('orders','${o.id}')" aria-label="Open order">›</button></span></div></article>`;
+  return `<article class="compact-record-card order-record-card" data-order-id="${esc(o.id)}" data-search="${esc(`${o.orderNo||''} ${orderCustomer(o)} ${shoe} ${status}`.toLowerCase())}"><div class="order-record-open">${thumbnailMarkup}<span class="compact-record-main"><button type="button" class="customer-name-link" onclick="openCustomerOrderHistory('${esc(customerId)}','${esc(orderCustomer(o)).replace(/'/g,'&#39;')}')">${esc(orderCustomer(o)||'Customer not set')}</button><button type="button" class="order-shoe-link" onclick="openRecordDetail('orders','${o.id}')">${esc(shoe)}</button><small class="compact-record-meta">${orderItems.map(it=>Number(it.quantity||1)>=2?quantityDisplay(it.quantity):'').filter(Boolean).join(' ')}</small><small class="compact-record-meta">${esc(o.orderNo||'')} · ${orderItems.length} item${orderItems.length===1?'':'s'} · Due ${esc(o.due||'—')}</small><div class="order-status-line">${statusControl}</div>${readyMeta}</span><span class="compact-record-end">${o.price!==undefined&&o.price!==''?`<strong>${esc(money(o.price))}</strong>`:''}<button type="button" class="compact-record-chevron" onclick="openRecordDetail('orders','${o.id}')" aria-label="Open order">›</button></span></div></article>`;
  };
  const completedCard=o=>{
   const items=legacyOrderItems(o);const shoe=items.length>1?`${items.length} items · ${items.slice(0,2).map(x=>x.name).filter(Boolean).join(', ')}${items.length>2?'…':''}`:(o.shoeType||o.productName||o.shoeName||'Custom order');
@@ -1712,7 +2012,7 @@ function renderOrders(v){
   const paid=orderRecordedPaid(o),balance=Math.max(0,Number(o.price||0)-paid),payment=balance>0?`Balance ${money(balance)}`:'Paid';
   const status=getOrderDisplayStatus(o),date=completedOrderDateLabel({...o,status});
   const qty=items.reduce((n,item)=>n+Math.max(1,Number(item.quantity)||1),0);
-  return `<article class="completed-order-card" data-search="${esc(`${o.orderNo||''} ${orderCustomer(o)} ${shoe} ${status} ${payment}`.toLowerCase())}"><button type="button" class="completed-order-open" onclick="openRecordDetail('orders','${esc(o.id)}')" aria-label="Open ${esc(o.orderNo||'completed order')}"><span class="completed-order-photo">${valid?`<img src="${esc(photo)}" alt="${esc(shoe)}">`:`<span class="order-record-thumb-placeholder">${oxfordShoeSilhouette()}</span>`}</span><span class="completed-order-main"><strong>${esc(orderCustomer(o)||'Customer not set')}</strong><span>${esc(shoe)}${qty>1?` · ${qty} pairs`:''}</span><small>${esc(o.orderNo||'')} · ${esc(date)}</small></span><strong class="completed-order-price">${esc(money(o.price||0))}</strong></button><div class="completed-order-footer"><span class="completed-payment ${balance>0?'outstanding':'paid'}">${esc(payment)}</span><div class="completed-order-actions"><button type="button" class="completed-make-again" onclick="makeAgainOrder('${esc(o.id)}')">Make again</button></div></div></article>`;
+  return `<article class="completed-order-card" data-order-id="${esc(o.id)}" data-search="${esc(`${o.orderNo||''} ${orderCustomer(o)} ${shoe} ${status} ${payment}`.toLowerCase())}"><button type="button" class="completed-order-open" onclick="openRecordDetail('orders','${esc(o.id)}')" aria-label="Open ${esc(o.orderNo||'completed order')}"><span class="completed-order-photo">${valid?`<img src="${esc(photo)}" alt="${esc(shoe)}">`:`<span class="order-record-thumb-placeholder">${oxfordShoeSilhouette()}</span>`}</span><span class="completed-order-main"><strong>${esc(orderCustomer(o)||'Customer not set')}</strong><span>${esc(shoe)}${qty>1?` · ${qty} pairs`:''}</span><small>${esc(o.orderNo||'')} · ${esc(date)}</small></span><strong class="completed-order-price">${esc(money(o.price||0))}</strong></button><div class="completed-order-footer"><span class="completed-payment ${balance>0?'outstanding':'paid'}">${esc(payment)}</span><div class="completed-order-actions"><button type="button" class="completed-make-again" onclick="makeAgainOrder('${esc(o.id)}')">Make again</button></div></div></article>`;
  };
  const activeCards=active.map(o=>makeActiveCard(o)).join(''),readyCards=ready.map(o=>makeActiveCard(o,true)).join(''),completedCards=completed.map(completedCard).join('');
  const outstandingCount=completed.filter(o=>Math.max(0,Number(o.price||0)-orderRecordedPaid(o))>0).length;
@@ -1892,7 +2192,7 @@ function printJobCard(id){
 .customer-profile-actions{display:none!important;}
 @media(max-width:720px){:where(.content,#view,.dialog,.document-detail-body){scrollbar-width:thin;} :where(*::-webkit-scrollbar){width:3px;height:3px;}}
 </style>
-<!-- AIRBANPLUS Manager v1.5.20: icon-only invoice and receipt detail menus; prior v1.5.19 behavior retained. -->\n
+<!-- AIRBANPLUS Manager v1.5.54: overflow menus toggle closed on repeat tap and close on outside tap or scrolling; prior features retained. -->\n
 <style id="ab-share-compact-icons-v1518">
 #abDocumentShareLayer [data-share-channel]{width:38px;height:38px;min-height:38px;padding:0;justify-self:center;display:grid;place-items:center;border-radius:50%;font-size:0;line-height:1;gap:0;}
 #abDocumentShareLayer [data-share-channel] i{font-size:16px;line-height:1;}
@@ -1905,12 +2205,16 @@ function printJobCard(id){
 #abDocumentShareLayer #abSharePdfCard[hidden]{display:none!important;}
 .order-detail-action-menu.open{scroll-margin-bottom:18px;}
 </style>
-<!-- AIRBANPLUS Manager v1.5.20: icon-only invoice and receipt detail menus; prior v1.5.19 behavior retained. -->
+<!-- AIRBANPLUS Manager v1.5.54: overflow menus toggle closed on repeat tap and close on outside tap or scrolling; prior features retained. -->
 </body></html>`);w.document.close();
 }
 
 function renderInventory(v){
- const cards=db.inventory.slice().reverse().map(x=>compactCard('inventory',x.id,x.name,`${x.category||'Material'} · ${x.quantity} ${x.unit||'pcs'}`,money(x.unitCost),Number(x.quantity)<=Number(x.reorder||db.settings.lowStock)?'Low stock':'In stock',`${x.name} ${x.category} ${x.unit}`)).join('');
+ const cards=db.inventory.slice().reverse().map(x=>{
+  const low=Number(x.quantity)<=Number(x.reorder||db.settings.lowStock);
+  const card=compactCard('inventory',x.id,x.name,`${x.category||'Material'} · ${x.quantity} ${x.unit||'pcs'}`,money(x.unitCost),low?'LOW STOCK · Restock review':'In stock',`${x.name} ${x.category} ${x.unit}`);
+  return low?card.replace('compact-record-card','compact-record-card inventory-stock-low').replace('LOW STOCK · Restock review','⚠ Low stock · Restock review'):card.replace('compact-record-card','compact-record-card inventory-stock-ok');
+ }).join('');
  v.innerHTML=pageHead('Inventory','Open a stock item to view quantities, costs, supplier information and stock notes.')+`<section class="panel compact-list-panel">${compactListToolbar('inventoryCardList','Search materials...')}<div id="inventoryCardList" class="compact-record-list">${cards||'<div class="empty">No inventory items yet.</div>'}</div></section>`;
 }
 
@@ -1978,7 +2282,7 @@ function renderFinancialReport(){
  <div class="fin-report-section"><h4>5. What should I pay attention to?</h4><div class="fin-report-explain">${tx.length?esc(profit<0?'Review your largest expenses and check whether your prices cover materials, labour and overheads.':profit===0?'Check that all costs are recorded and that your prices leave room for profit.':'Keep recording every cost and review whether your most popular products are also profitable.'):'Start by recording all income, material purchases, wages, rent, transport and other business expenses.'} ${growth!==null&&growth<0?'Also compare sales with the same period last year and investigate the drop.':''} ${outstanding>0?'Follow up on unpaid invoice balances.':''}</div><div class="notice" style="margin-top:10px">Some advanced measures—such as return on investment, advertising return and exact break-even point—need equipment investment, advertising spend, fixed costs and job-level production costs to be recorded consistently. AIRBANPLUS should not guess these figures.</div></div>
  <div class="mini" style="margin-top:14px">Report generated from your saved AIRBANPLUS records. Deposits and receipts are counted as money received; owner withdrawals, asset purchases and loan movements are shown separately from operating profit.</div></section>`;
 }
-function printFinancialReport(){if(!financeReportRevealed){alert('Please tap “Show figures” before creating a PDF.');return;}const r=financialReportRange();const node=document.getElementById('financialReport');if(!node)return;const w=window.open('','_blank');if(!w){alert('Allow pop-ups to create the report PDF.');return;}const content=node.innerHTML;w.document.write(`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AIRBANPLUS Financial Report · ${esc(r.periodLabel)}</title><style>body{font:14px/1.5 Arial,sans-serif;color:#202923;padding:24px;max-width:900px;margin:auto}h3{font-size:22px;margin:0 0 5px}h4{font-size:15px;margin:0 0 10px}.fin-report-controls,.fin-report-actions{display:none!important}.fin-report-section{border-top:1px solid #ddd;padding-top:14px;margin-top:16px}.fin-report-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.fin-report-metric{border:1px solid #ddd;border-radius:8px;padding:10px}.fin-report-metric span,.fin-report-metric small{display:block;color:#555;font-size:11px}.fin-report-metric strong{display:block;font-size:18px;margin-top:5px}.fin-report-line{display:flex;justify-content:space-between;gap:15px;padding:5px 0}.fin-report-line span{color:#555}.fin-report-explain{background:#f4f6f4;border:1px solid #ddd;padding:10px;border-radius:8px;margin-top:10px}.mini{font-size:11px;color:#666}.notice{background:#f8f3e8;padding:10px;border:1px solid #e6d8b9;border-radius:8px;margin-top:10px}@media(max-width:650px){.fin-report-grid{grid-template-columns:repeat(2,1fr)}}@media print{body{padding:0}.fin-report-section{break-inside:avoid}}</style></head><body><h1>AIRBANPLUS Manager</h1><div>${esc(r.periodLabel)} · Financial Performance Report</div><div>${content}</div><script>window.onload=()=>window.print();<\/script><!-- AIRBANPLUS Manager v1.5.20: icon-only invoice and receipt detail menus; prior v1.5.19 behavior retained. -->\n
+function printFinancialReport(){if(!financeReportRevealed){alert('Please tap “Show figures” before creating a PDF.');return;}const r=financialReportRange();const node=document.getElementById('financialReport');if(!node)return;const w=window.open('','_blank');if(!w){alert('Allow pop-ups to create the report PDF.');return;}const content=node.innerHTML;w.document.write(`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AIRBANPLUS Financial Report · ${esc(r.periodLabel)}</title><style>body{font:14px/1.5 Arial,sans-serif;color:#202923;padding:24px;max-width:900px;margin:auto}h3{font-size:22px;margin:0 0 5px}h4{font-size:15px;margin:0 0 10px}.fin-report-controls,.fin-report-actions{display:none!important}.fin-report-section{border-top:1px solid #ddd;padding-top:14px;margin-top:16px}.fin-report-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.fin-report-metric{border:1px solid #ddd;border-radius:8px;padding:10px}.fin-report-metric span,.fin-report-metric small{display:block;color:#555;font-size:11px}.fin-report-metric strong{display:block;font-size:18px;margin-top:5px}.fin-report-line{display:flex;justify-content:space-between;gap:15px;padding:5px 0}.fin-report-line span{color:#555}.fin-report-explain{background:#f4f6f4;border:1px solid #ddd;padding:10px;border-radius:8px;margin-top:10px}.mini{font-size:11px;color:#666}.notice{background:#f8f3e8;padding:10px;border:1px solid #e6d8b9;border-radius:8px;margin-top:10px}@media(max-width:650px){.fin-report-grid{grid-template-columns:repeat(2,1fr)}}@media print{body{padding:0}.fin-report-section{break-inside:avoid}}</style></head><body><h1>AIRBANPLUS Manager</h1><div>${esc(r.periodLabel)} · Financial Performance Report</div><div>${content}</div><script>window.onload=()=>window.print();<\/script><!-- AIRBANPLUS Manager v1.5.54: overflow menus toggle closed on repeat tap and close on outside tap or scrolling; prior features retained. -->\n
 <style id="ab-share-compact-icons-v1517">
 #abDocumentShareLayer [data-share-channel]{min-height:42px;padding:7px 8px;display:flex;align-items:center;justify-content:center;gap:0;border-radius:11px;font-size:0;line-height:1;}
 #abDocumentShareLayer [data-share-channel] i{font-size:21px;line-height:1;}
@@ -1989,7 +2293,7 @@ function printFinancialReport(){if(!financeReportRevealed){alert('Please tap “
 #abDocumentShareLayer #abSharePdfCard .btn{min-height:34px;padding:6px 10px;font-size:12px;}
 #abDocumentShareLayer [data-share-channel]:focus-visible{outline:2px solid var(--accent,#263b60);outline-offset:2px;}
 </style>
-<!-- AIRBANPLUS Manager v1.5.20: icon-only invoice and receipt detail menus; prior v1.5.19 behavior retained. -->
+<!-- AIRBANPLUS Manager v1.5.54: overflow menus toggle closed on repeat tap and close on outside tap or scrolling; prior features retained. -->
 </body></html>`);w.document.close();}
 
 function renderFinance(v){
@@ -2090,7 +2394,7 @@ function completeShopSale(productId){
  abUpsert('transactions',transaction);save();closeDocumentDetail();window.productSelected=p.id;renderProducts($('#view'));openShopSaleReceipt(saleId);
 }
 function openShopSaleReceipt(saleId){const sale=(db.sales||[]).find(x=>x.id===saleId);if(!sale)return;const body=`<div class="document-detail-section"><h4>${esc(db.settings.businessName||'AIRBANPLUS')}</h4><p>Receipt: <strong>${esc(sale.saleNo||sale.id)}</strong></p><p>Date: ${esc(sale.date||'—')}</p><p>Customer: ${esc(sale.customerName||'Walk-in customer')}</p>${sale.customerPhone?`<p>Phone: ${esc(sale.customerPhone)}</p>`:''}<hr><div class="detail-line"><span>${esc(sale.productName)} · ${esc(sale.sizeSystem)} ${esc(sale.size)} × ${sale.quantity}</span><strong>${money(sale.total)}</strong></div><p>Payment: ${esc(sale.method)}</p><h3 style="text-align:right">Total ${money(sale.total)}</h3></div><div class="document-detail-actions"><button class="btn primary" onclick="printShopSaleReceipt('${sale.id}')">Print / save PDF</button><button class="btn danger" onclick="reverseShopSale('${sale.id}')">Reverse sale</button></div>`;openDocumentDetail('Sale recorded',body);}
-function printShopSaleReceipt(saleId){const s=(db.sales||[]).find(x=>x.id===saleId);if(!s)return;const w=window.open('','_blank');if(!w){alert('Allow pop-ups to print the receipt.');return;}w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(s.saleNo||'Shop receipt')}</title><style>body{font:14px Arial,sans-serif;max-width:420px;margin:25px auto;padding:15px;color:#111}h2,p{margin:7px 0}.line{display:flex;justify-content:space-between;gap:15px;border-top:1px solid #ddd;padding:12px 0}.total{text-align:right;font-size:20px;font-weight:bold;border-top:2px solid #111;padding-top:12px}</style></head><body><h2>${esc(db.settings.businessName||'AIRBANPLUS')}</h2><p>Shop sale receipt</p><p>Receipt: ${esc(s.saleNo||s.id)}</p><p>Date: ${esc(s.date||'')}</p><p>Customer: ${esc(s.customerName||'Walk-in customer')}</p>${s.customerPhone?`<p>Phone: ${esc(s.customerPhone)}</p>`:''}<div class="line"><span>${esc(s.productName)}<br>${esc(s.sizeSystem)} ${esc(s.size)} × ${s.quantity}</span><strong>${money(s.total)}</strong></div><p>Payment method: ${esc(s.method)}</p><div class="total">Total: ${money(s.total)}</div><p style="text-align:center;margin-top:25px">Thank you for shopping with us.</p><script>window.onload=()=>window.print();<\/script><!-- AIRBANPLUS Manager v1.5.20: icon-only invoice and receipt detail menus; prior v1.5.19 behavior retained. -->\n
+function printShopSaleReceipt(saleId){const s=(db.sales||[]).find(x=>x.id===saleId);if(!s)return;const w=window.open('','_blank');if(!w){alert('Allow pop-ups to print the receipt.');return;}w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(s.saleNo||'Shop receipt')}</title><style>body{font:14px Arial,sans-serif;max-width:420px;margin:25px auto;padding:15px;color:#111}h2,p{margin:7px 0}.line{display:flex;justify-content:space-between;gap:15px;border-top:1px solid #ddd;padding:12px 0}.total{text-align:right;font-size:20px;font-weight:bold;border-top:2px solid #111;padding-top:12px}</style></head><body><h2>${esc(db.settings.businessName||'AIRBANPLUS')}</h2><p>Shop sale receipt</p><p>Receipt: ${esc(s.saleNo||s.id)}</p><p>Date: ${esc(s.date||'')}</p><p>Customer: ${esc(s.customerName||'Walk-in customer')}</p>${s.customerPhone?`<p>Phone: ${esc(s.customerPhone)}</p>`:''}<div class="line"><span>${esc(s.productName)}<br>${esc(s.sizeSystem)} ${esc(s.size)} × ${s.quantity}</span><strong>${money(s.total)}</strong></div><p>Payment method: ${esc(s.method)}</p><div class="total">Total: ${money(s.total)}</div><p style="text-align:center;margin-top:25px">Thank you for shopping with us.</p><script>window.onload=()=>window.print();<\/script><!-- AIRBANPLUS Manager v1.5.54: overflow menus toggle closed on repeat tap and close on outside tap or scrolling; prior features retained. -->\n
 <style id="ab-share-compact-icons-v1517">
 #abDocumentShareLayer [data-share-channel]{min-height:42px;padding:7px 8px;display:flex;align-items:center;justify-content:center;gap:0;border-radius:11px;font-size:0;line-height:1;}
 #abDocumentShareLayer [data-share-channel] i{font-size:21px;line-height:1;}
@@ -2101,7 +2405,7 @@ function printShopSaleReceipt(saleId){const s=(db.sales||[]).find(x=>x.id===sale
 #abDocumentShareLayer #abSharePdfCard .btn{min-height:34px;padding:6px 10px;font-size:12px;}
 #abDocumentShareLayer [data-share-channel]:focus-visible{outline:2px solid var(--accent,#263b60);outline-offset:2px;}
 </style>
-<!-- AIRBANPLUS Manager v1.5.20: icon-only invoice and receipt detail menus; prior v1.5.19 behavior retained. -->
+<!-- AIRBANPLUS Manager v1.5.54: overflow menus toggle closed on repeat tap and close on outside tap or scrolling; prior features retained. -->
 </body></html>`);w.document.close();}
 function openShopSalesHistory(){const sales=(db.sales||[]).slice().sort((a,b)=>String(b.createdAt||b.date||'').localeCompare(String(a.createdAt||a.date||'')));const rows=sales.map(s=>`<button type="button" class="compact-record-card" onclick="openShopSaleReceipt('${s.id}')"><span class="compact-record-icon">₵</span><span class="compact-record-main"><strong>${esc(s.productName)} · ${esc(s.sizeSystem)} ${esc(s.size)} × ${s.quantity}</strong><small>${esc(s.saleNo||'Sale')} · ${esc(s.date||'')} · ${esc(s.customerName||'Walk-in customer')}</small></span><span class="compact-record-end"><strong>${money(s.total)}</strong><small>${esc(s.status||'Completed')}</small></span></button>`).join('');openDocumentDetail('Shop sales history',`<div class="document-detail-section"><p class="mini">${sales.filter(x=>x.status!=='Reversed').length} completed sale(s). Select a sale to view its receipt or reverse it.</p><div class="compact-record-list">${rows||'<div class="empty">No Shop sales recorded yet.</div>'}</div></div>`);}
 function reverseShopSale(saleId){const s=(db.sales||[]).find(x=>x.id===saleId);if(!s||s.status==='Reversed')return;if(!confirm(`Reverse ${s.saleNo||'this sale'}? ${s.quantity} pair(s) will be returned to Shop stock and its income entry will be voided.`))return;const p=(db.products||[]).find(x=>x.id===s.productId);if(!p){alert('The original Shop product cannot be found. Sale was not reversed.');return;}const stock={...productSizeStock(p)};const previousQuantity=Number(stock[s.size]||0);stock[s.size]=previousQuantity+Number(s.quantity||0);if(!Array.isArray(db.stockMovements))db.stockMovements=[];db.stockMovements.push({id:uid(),productId:p.id,productName:p.name||'Shop product',type:'Sale reversal',sizeSystem:p.sizeSystem||'UK',size:String(s.size),quantity:Number(s.quantity||0),previousQuantity,newQuantity:stock[s.size],date:today,createdAt:new Date().toISOString()});p.sizeStock=stock;p.quantity=productPairCount({...p,sizeStock:stock});s.status='Reversed';s.reversedAt=new Date().toISOString();const tx=(db.transactions||[]).find(x=>x.shopSaleId===s.id);if(tx){tx.type='Voided';tx.voidedAt=s.reversedAt;tx.description=(tx.description||'Shop sale')+' · REVERSED';}save();closeDocumentDetail();window.productSelected=p.id;renderProducts($('#view'));alert('Sale reversed. Stock has been restored and the income entry has been voided.');}
@@ -2369,14 +2673,16 @@ async function saveInvoiceEditor(orderId=null,invoiceId=null){
  const existing=invoiceId?db.invoices.find(x=>x.id===invoiceId):null;if(invoiceId&&!existing){alert('This invoice could not be found. Refresh the invoice list and try again.');return;}if(existing&&invoiceBalance(existing)<=0){alert('This invoice is fully paid and closed. It can no longer be edited.');return;}
  if(existing&&total<Number(existing.paid||0)){alert('The revised invoice total cannot be lower than the amount already paid. Adjust the items or discount first.');return;}
  const effectiveOrderId=existing?.orderId||orderId||null,sourceOrder=effectiveOrderId?db.orders.find(o=>o.id===effectiveOrderId):null;
+ if(effectiveOrderId&&!sourceOrder){alert('The order linked to this invoice could not be found. The existing link has been preserved; no changes were saved.');return;}
+ if(sourceOrder&&sourceOrder.customerId&&sourceOrder.customerId!==customer.id){alert('This invoice is linked to an order for a different customer. To preserve the order and customer relationship, update the customer on the original order first, or create a separate invoice.');return;}
  const orderSnapshot=existing?.orderSnapshot||(sourceOrder?{orderNo:sourceOrder.orderNo||'',created:sourceOrder.created||'',product:sourceOrder.shoeType||'',items:legacyOrderItems(sourceOrder).map(x=>({name:x.name,quantity:x.quantity,unitPrice:x.unitPrice??x.price,due:x.due,status:x.status})),material:sourceOrder.material||'',colour:sourceOrder.colour||'',size:sourceOrder.size||'',quantity:Number(sourceOrder.quantity||1),specs:sourceOrder.specs||'',orderPrice:Number(sourceOrder.price||0),due:sourceOrder.due||''}:null);
- const values={customerId:customer.id,customerName:name,customerPhone:phone,customerEmail:email,customerAddress:address,date:invoiceDate,due:dueDate,orderId:effectiveOrderId,orderSnapshot,items:items.map(x=>({...x,orderId:effectiveOrderId||undefined})),subtotal,discount,total};
+ const values={customerId:customer.id,customerName:name,customerPhone:phone,customerEmail:email,customerAddress:address,date:invoiceDate,due:dueDate,orderId:effectiveOrderId,orderSnapshot,items:items.map(x=>({...x,orderId:x.orderId||effectiveOrderId||undefined,sourceOrderId:x.sourceOrderId||effectiveOrderId||undefined,sourceOrderItemId:x.sourceOrderItemId||undefined})),subtotal,discount,total};
  let inv,created=false;
  if(existing){
   const before={customerName:existing.customerName,customerPhone:existing.customerPhone,customerEmail:existing.customerEmail,customerAddress:existing.customerAddress,date:existing.date,due:existing.due,items:existing.items,subtotal:existing.subtotal,discount:existing.discount,total:existing.total};
   Object.assign(existing,values);addDocHistory(existing,'invoice-edited',before,values);inv=existing;
  }else{inv={id:uid(),number:makeInvoiceCode(),...values,paid:0};db.invoices.push(inv);created=true;}
- try{await save();}catch(err){abActionFailed('Invoice could not be saved.');alert((created?'Invoice was created':'Invoice changes were made')+' in this session but local database confirmation failed. Keep this page open and retry saving: '+(err.message||'storage error'));return;}
+ try{const persisted=await save();if(persisted===false){abActionFailed('Invoice database save was not confirmed.');alert('The invoice changes were not confirmed in the main local database. Your recovery copy may contain the latest edits. Keep this editor open, export a backup if possible, and retry. The editor will remain open.');return;}}catch(err){abActionFailed('Invoice could not be saved.');alert((created?'Invoice was created':'Invoice changes were made')+' in this session but local database confirmation failed. Keep this page open and retry saving: '+(err.message||'storage error'));return;}
  $('#modal').classList.remove('open');renderInvoices($('#view'));abShowSaveToast(created?'Invoice created successfully.':'Invoice updated successfully.');
 }
 function newInvoice(designId=null){openInvoiceEditor(null,designId);}
@@ -2550,7 +2856,7 @@ body[data-theme="charcoal-orange"] .pill{background:rgba(255,255,255,.48);color:
 }
 
 </style><!-- Stage 1.3.61: invoice editor consolidation and order-to-invoice hardening. -->
-</head><body><h1>${esc(db.settings.businessName||'AIRBANPLUS')}</h1><div class="muted">PAYMENT RECEIPT</div><div class="receipt"><h2>${esc(r.number)}</h2><div class="line"><span>Customer</span><b>${esc(customerName(r.customerId))}</b></div><div class="line"><span>Receipt date</span><b>${esc(r.date||'')}</b></div><div class="line"><span>Invoice reference</span><b>${esc(r.invoiceNumber||'—')}</b></div><div class="line"><span>Payment method</span><b>${esc(r.method||'Not specified')}</b></div><div class="line"><span>Amount received</span><span class="amount">${money(r.amount)}</span></div></div><p class="foot">Thank you for your business. Please keep this receipt for your records.</p><script>window.print()<\/script><!-- AIRBANPLUS Manager v1.5.20: icon-only invoice and receipt detail menus; prior v1.5.19 behavior retained. -->\n
+</head><body><h1>${esc(db.settings.businessName||'AIRBANPLUS')}</h1><div class="muted">PAYMENT RECEIPT</div><div class="receipt"><h2>${esc(r.number)}</h2><div class="line"><span>Customer</span><b>${esc(customerName(r.customerId))}</b></div><div class="line"><span>Receipt date</span><b>${esc(r.date||'')}</b></div><div class="line"><span>Invoice reference</span><b>${esc(r.invoiceNumber||'—')}</b></div><div class="line"><span>Payment method</span><b>${esc(r.method||'Not specified')}</b></div><div class="line"><span>Amount received</span><span class="amount">${money(r.amount)}</span></div></div><p class="foot">Thank you for your business. Please keep this receipt for your records.</p><script>window.print()<\/script><!-- AIRBANPLUS Manager v1.5.54: overflow menus toggle closed on repeat tap and close on outside tap or scrolling; prior features retained. -->\n
 <style id="ab-share-compact-icons-v1517">
 #abDocumentShareLayer [data-share-channel]{min-height:42px;padding:7px 8px;display:flex;align-items:center;justify-content:center;gap:0;border-radius:11px;font-size:0;line-height:1;}
 #abDocumentShareLayer [data-share-channel] i{font-size:21px;line-height:1;}
@@ -2561,7 +2867,7 @@ body[data-theme="charcoal-orange"] .pill{background:rgba(255,255,255,.48);color:
 #abDocumentShareLayer #abSharePdfCard .btn{min-height:34px;padding:6px 10px;font-size:12px;}
 #abDocumentShareLayer [data-share-channel]:focus-visible{outline:2px solid var(--accent,#263b60);outline-offset:2px;}
 </style>
-<!-- AIRBANPLUS Manager v1.5.20: icon-only invoice and receipt detail menus; prior v1.5.19 behavior retained. -->
+<!-- AIRBANPLUS Manager v1.5.54: overflow menus toggle closed on repeat tap and close on outside tap or scrolling; prior features retained. -->
 </body></html>`);w.document.close();
 }
 function printInvoice(id){let i=db.invoices.find(x=>x.id===id);if(!i)return;let rows=(i.items||[]).map(x=>`<tr><td>${esc(x.name)}</td><td>${x.qty}</td><td>${money(x.price)}</td><td>${money(x.qty*x.price)}</td></tr>`).join('');let w=window.open('','_blank');if(!w){alert('Allow pop-ups to print the invoice.');return;}w.document.write(`<html><head><title>${i.number}</title><style>body{font:14px Arial;padding:35px;color:#17231d}h1{color:#173d2c}table{width:100%;border-collapse:collapse;margin-top:25px}td,th{padding:10px;border-bottom:1px solid #ddd;text-align:left}.total{text-align:right;margin-top:20px}
@@ -2646,7 +2952,7 @@ body[data-theme="charcoal-orange"] .pill{background:rgba(255,255,255,.48);color:
 }
 
 </style><!-- Stage 1.3.61: invoice editor consolidation and order-to-invoice hardening. -->
-</head><body><h1>AIRBANPLUS</h1><h2>INVOICE ${esc(i.number)}</h2><p>Customer: ${esc(i.customerName||customerName(i.customerId))}<br>${esc(i.customerPhone||'')}<br>Date: ${esc(i.date)}${i.due?'<br>Due: '+esc(i.due):''}${i.linkedOrderIds?.length?'<br>Related orders: '+esc(i.linkedOrderIds.map(id=>orderName(id)).filter(Boolean).join(', ')):i.orderSnapshot?.orderNo?'<br>Related order: '+esc(i.orderSnapshot.orderNo):''}${(i.history||[]).length?'<br><strong>Revised invoice · '+(i.history.length+1)+' versions</strong>':''}</p><table><tr><th>Item</th><th>Qty</th><th>Unit price</th><th>Amount</th></tr>${rows}</table><div class="total"><p>Total: <b>${money(i.total)}</b></p><p>Paid: ${money(i.paid||0)}</p><h3>Balance: ${money(Math.max(0,i.total-(i.paid||0)))}</h3></div><script>window.print()<\\/script><!-- AIRBANPLUS Manager v1.5.20: icon-only invoice and receipt detail menus; prior v1.5.19 behavior retained. -->\n
+</head><body><h1>AIRBANPLUS</h1><h2>INVOICE ${esc(i.number)}</h2><p>Customer: ${esc(i.customerName||customerName(i.customerId))}<br>${esc(i.customerPhone||'')}<br>Date: ${esc(i.date)}${i.due?'<br>Due: '+esc(i.due):''}${i.linkedOrderIds?.length?'<br>Related orders: '+esc(i.linkedOrderIds.map(id=>orderName(id)).filter(Boolean).join(', ')):i.orderSnapshot?.orderNo?'<br>Related order: '+esc(i.orderSnapshot.orderNo):''}${(i.history||[]).length?'<br><strong>Revised invoice · '+(i.history.length+1)+' versions</strong>':''}</p><table><tr><th>Item</th><th>Qty</th><th>Unit price</th><th>Amount</th></tr>${rows}</table><div class="total"><p>Total: <b>${money(i.total)}</b></p><p>Paid: ${money(i.paid||0)}</p><h3>Balance: ${money(Math.max(0,i.total-(i.paid||0)))}</h3></div><script>window.print()<\\/script><!-- AIRBANPLUS Manager v1.5.54: overflow menus toggle closed on repeat tap and close on outside tap or scrolling; prior features retained. -->\n
 <style id="ab-share-compact-icons-v1517">
 #abDocumentShareLayer [data-share-channel]{min-height:42px;padding:7px 8px;display:flex;align-items:center;justify-content:center;gap:0;border-radius:11px;font-size:0;line-height:1;}
 #abDocumentShareLayer [data-share-channel] i{font-size:21px;line-height:1;}
@@ -2657,7 +2963,7 @@ body[data-theme="charcoal-orange"] .pill{background:rgba(255,255,255,.48);color:
 #abDocumentShareLayer #abSharePdfCard .btn{min-height:34px;padding:6px 10px;font-size:12px;}
 #abDocumentShareLayer [data-share-channel]:focus-visible{outline:2px solid var(--accent,#263b60);outline-offset:2px;}
 </style>
-<!-- AIRBANPLUS Manager v1.5.20: icon-only invoice and receipt detail menus; prior v1.5.19 behavior retained. -->
+<!-- AIRBANPLUS Manager v1.5.54: overflow menus toggle closed on repeat tap and close on outside tap or scrolling; prior features retained. -->
 </body></html>`);w.document.close();}
 let calendarCursor=new Date(new Date().getFullYear(),new Date().getMonth(),1),calendarSelected=today,calendarView='month',calendarFilter='all',calendarListMode='upcoming';
 function calendarKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
@@ -2700,9 +3006,14 @@ function renderCalendar(v){
 function renderShopping(v){
  const toBuy=db.shopping.filter(x=>x.status!=='Purchased');
  const purchased=db.shopping.filter(x=>x.status==='Purchased');
- const card=(x,isPurchased)=>`<article class="compact-record-card" style="cursor:default"><span class="compact-record-icon">🛒</span><span class="compact-record-main"><strong>${esc(x.item||'Shopping item')}</strong><small>${esc(`${x.quantity||''} ${x.unit||''}`.trim())} · ${esc(x.supplier||'Supplier not set')}</small><small class="compact-record-meta">${esc(x.category||'Other')} · ${isPurchased?'Purchased':'To Buy'} · ${esc(x.priority||'Normal')}</small></span><span class="compact-record-end">${isPurchased?`<strong>${money(x.actualPrice??x.estimated??0)}</strong><button class="btn small" onclick="openRecordDetail('shopping','${x.id}')">Details</button>`:`<strong>${money(x.estimated||0)}</strong><button class="btn small primary" onclick="openShoppingPurchase('${x.id}')">Mark purchased</button><button class="btn small" onclick="editRecord('shopping','${x.id}')">Edit</button>`}</span></article>`;
+ const card=(x,isPurchased)=>`<article class="compact-record-card ab-menu-card" style="cursor:default"><span class="compact-record-icon">🛒</span><span class="compact-record-main"><strong>${esc(x.item||'Shopping item')}</strong><small>${esc(`${x.quantity||''} ${x.unit||''}`.trim())} · ${esc(x.supplier||'Supplier not set')}</small><small class="compact-record-meta">${esc(x.category||'Other')} · ${isPurchased?'Purchased':'To Buy'} · ${esc(x.priority||'Normal')}</small></span><span class="compact-record-end">${isPurchased?`<strong>${money(x.actualPrice??x.estimated??0)}</strong>`:`<strong>${money(x.estimated||0)}</strong><button class="btn small primary" onclick="openShoppingPurchase('${x.id}')">Mark purchased</button>`}</span>${shoppingOverflowMenu(x.id,isPurchased)}</article>`;
  v.innerHTML=pageHead('Shopping & procurement planner','Keep planned purchases separate from confirmed purchases. Confirming a purchase records the actual spending and updates stock only when you link an inventory item.')+`<div class="grid shopping-summary-stats">${stat('To Buy',toBuy.length,'Items still outstanding')}${stat('Estimated budget',money(sum(toBuy.map(x=>x.estimated))),'Planned spending')}${stat('Purchased',purchased.length,'Purchase history retained')}</div><section class="panel compact-list-panel"><div class="panelhead"><h3>To Buy</h3><span class="mini">${toBuy.length} item${toBuy.length===1?'':'s'}</span></div><div class="compact-record-list">${toBuy.slice().reverse().map(x=>card(x,false)).join('')||'<div class="empty">Nothing waiting to be purchased.</div>'}</div></section><section class="panel compact-list-panel"><div class="panelhead"><h3>Purchased</h3><span class="mini">${purchased.length} item${purchased.length===1?'':'s'}</span></div><div class="compact-record-list">${purchased.slice().reverse().map(x=>card(x,true)).join('')||'<div class="empty">Confirmed purchases will be kept here.</div>'}</div></section><div class="notice">Adding an item to To Buy does not create an expense or change inventory. Only confirming the actual purchase records spending.</div>`;
 }
+function shoppingOverflowMenu(id,isPurchased){return `<span class="ab-overflow-wrap"><button type="button" class="ab-overflow-trigger" aria-label="More purchase actions" aria-haspopup="true" onclick="event.stopPropagation();toggleRecordOverflow(this)">⋮</button><span class="ab-overflow-menu">${isPurchased?`<button type="button" onclick="event.stopPropagation();closeRecordOverflow();editPurchasedShopping('${id}')"><i class="ti ti-pencil"></i> Edit</button><button type="button" onclick="event.stopPropagation();closeRecordOverflow();undoShoppingPurchase('${id}')"><i class="ti ti-rotate-ccw"></i> Undo purchase</button>`:`<button type="button" onclick="event.stopPropagation();closeRecordOverflow();editRecord('shopping','${id}')"><i class="ti ti-pencil"></i> Edit</button>`}<button type="button" class="menu-delete" onclick="event.stopPropagation();closeRecordOverflow();deleteShoppingItem('${id}')"><i class="ti ti-trash"></i> Delete</button></span></span>`;}
+function editPurchasedShopping(id){const x=db.shopping.find(r=>r.id===id);if(!x||x.status!=='Purchased')return;const inventoryOptions=(db.inventory||[]).map(i=>`<option value="${i.id}" ${x.inventoryId===i.id?'selected':''}>${esc(i.name)} · ${esc(i.unit||'units')} (stock: ${Number(i.quantity||0)})</option>`).join('');const body=`<p class="sub">Correct the confirmed purchase. Linked spending and stock quantities will be adjusted to match.</p><form id="shoppingPurchaseForm" onsubmit="saveEditedShoppingPurchase(event,'${id}')"><div class="formgrid"><div class="field full"><label>Item / material</label><input name="item" value="${esc(x.item||'')}" required></div><div class="field"><label>Category</label><select name="category">${['Leather','Soles','Insoles','Thread','Adhesives','Tools','Accessories','Packaging','Other'].map(c=>`<option ${c===(x.category||'Other')?'selected':''}>${c}</option>`).join('')}</select></div><div class="field"><label>Unit</label><input name="unit" value="${esc(x.unit||'')}"></div><div class="field"><label>Actual quantity purchased *</label><input name="actualQuantity" type="number" min="0.01" step="any" value="${esc(x.actualQuantity??x.quantity??1)}" required></div><div class="field"><label>Actual total price (GH₵) *</label><input name="actualPrice" type="number" min="0" step="0.01" value="${esc(x.actualPrice??0)}" required></div><div class="field"><label>Purchase date *</label><input name="purchasedDate" type="date" value="${esc(x.purchasedDate||today)}" required></div><div class="field"><label>Supplier / shop</label><input name="purchasedSupplier" value="${esc(x.purchasedSupplier||x.supplier||'')}"></div><div class="field full"><label>Update inventory (optional)</label><select name="inventoryId"><option value="">Do not update inventory</option>${inventoryOptions}</select></div><div class="field full"><label>Payment method</label><select name="method">${['Cash','Mobile Money','Bank transfer','Card','Other'].map(m=>`<option ${m===(x.method||'Cash')?'selected':''}>${m}</option>`).join('')}</select></div></div><div class="formfoot"><button type="button" class="btn" onclick="closeDocumentDetail()">Cancel</button><button class="btn primary" type="submit">Save corrections</button></div></form>`;openDocumentDetail('Edit purchased item',body);}
+function saveEditedShoppingPurchase(e,id){e.preventDefault();const x=db.shopping.find(r=>r.id===id);if(!x||x.status!=='Purchased')return;const f=Object.fromEntries(new FormData(e.target).entries()),qty=Number(f.actualQuantity),price=Number(f.actualPrice),newInv=f.inventoryId?db.inventory.find(i=>i.id===f.inventoryId):null;if(!Number.isFinite(qty)||qty<=0||!Number.isFinite(price)||price<0){alert('Enter a valid quantity and actual price.');return;}if(f.inventoryId&&!newInv){alert('The selected inventory record could not be found.');return;}const oldInv=(db.inventory||[]).find(i=>i.id===x.inventoryId);if(oldInv)oldInv.quantity=Math.max(0,Number(oldInv.quantity||0)-Number(x.actualQuantity||0));if(newInv){newInv.quantity=Number(newInv.quantity||0)+qty;newInv.unitCost=qty?price/qty:Number(newInv.unitCost||0);}x.item=String(f.item||x.item||'').trim();x.category=f.category||x.category||'Other';x.unit=String(f.unit||'').trim();x.actualQuantity=qty;x.actualPrice=price;x.purchasedDate=f.purchasedDate;x.purchasedSupplier=String(f.purchasedSupplier||'').trim();x.supplier=x.purchasedSupplier||x.supplier||'';x.inventoryId=newInv?.id||'';x.method=f.method||'Cash';const tx=db.transactions.find(t=>t.id===x.purchaseTransactionId)||db.transactions.find(t=>t.shoppingId===x.id);if(tx){tx.date=x.purchasedDate;tx.amount=price;tx.method=x.method;tx.description=`Shopping purchase: ${x.item}`;tx.notes=`Quantity: ${qty}${newInv?' · Inventory updated: '+newInv.name:''}`;x.purchaseTransactionId=tx.id;}save();closeDocumentDetail();render();abShowSaveToast('Purchase corrections saved.');}
+function undoShoppingPurchase(id){const x=db.shopping.find(r=>r.id===id);if(!x||x.status!=='Purchased')return;if(!confirm('Undo this purchase? The linked expense will be removed and any inventory quantity added by this purchase will be reversed.'))return;const inv=(db.inventory||[]).find(i=>i.id===x.inventoryId);if(inv)inv.quantity=Math.max(0,Number(inv.quantity||0)-Number(x.actualQuantity||0));db.transactions=db.transactions.filter(t=>t.id!==x.purchaseTransactionId&&t.shoppingId!==x.id);x.status='To Buy';delete x.actualQuantity;delete x.actualPrice;delete x.purchasedDate;delete x.purchasedSupplier;delete x.inventoryId;delete x.purchaseTransactionId;delete x.method;save();render();abShowSaveToast('Purchase status returned to To Buy.');}
+function deleteShoppingItem(id){const x=db.shopping.find(r=>r.id===id);if(!x)return;if(!confirm('Delete this purchase item?'+(x.status==='Purchased'?' Its linked expense and inventory update will also be reversed.':'')+' This cannot be undone unless you have a backup.'))return;if(x.status==='Purchased'){const inv=(db.inventory||[]).find(i=>i.id===x.inventoryId);if(inv)inv.quantity=Math.max(0,Number(inv.quantity||0)-Number(x.actualQuantity||0));db.transactions=db.transactions.filter(t=>t.id!==x.purchaseTransactionId&&t.shoppingId!==x.id);}db.shopping=db.shopping.filter(r=>r.id!==id);save();render();abShowSaveToast('Purchase item deleted.');}
 function openShoppingPurchase(id){
  const x=db.shopping.find(r=>r.id===id);if(!x||x.status==='Purchased')return;
  const inventoryOptions=(db.inventory||[]).map(i=>`<option value="${i.id}" ${x.inventoryId===i.id?'selected':''}>${esc(i.name)} · ${esc(i.unit||'units')} (stock: ${Number(i.quantity||0)})</option>`).join('');
@@ -3084,7 +3395,7 @@ function documentHtml(kind,record){
 #abDocumentShareLayer #abSharePdfCard .btn{min-height:34px;padding:6px 10px;font-size:12px;}
 #abDocumentShareLayer [data-share-channel]:focus-visible{outline:2px solid var(--accent,#263b60);outline-offset:2px;}
 </style>
-<!-- AIRBANPLUS Manager v1.5.20: icon-only invoice and receipt detail menus; prior v1.5.19 behavior retained. -->
+<!-- AIRBANPLUS Manager v1.5.54: overflow menus toggle closed on repeat tap and close on outside tap or scrolling; prior features retained. -->
 </body></html>`;
 }
 function abPdfSafeText(value){return String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/₵/g,'GHS ').replace(/[^\x20-\x7E]/g,'?');}
@@ -3274,7 +3585,7 @@ function abDeleteMessageTemplate(index){if(!confirm('Delete this message templat
 function abRenderMessageTemplates(){const host=document.getElementById('abMessageTemplateList');if(!host)return;host.innerHTML=abMessageTemplates().map((t,i)=>`<div class="ab-message-template-row"><span><strong>${esc(t.name)}</strong><small class="mini" style="display:block">${esc(t.body.slice(0,90))}${t.body.length>90?'…':''}</small></span><span style="display:flex;gap:5px"><button class="btn small" onclick="abEditMessageTemplate(${i})">Edit</button><button class="btn small danger" onclick="abDeleteMessageTemplate(${i})">Delete</button></span></div>`).join('')||'<p class="mini">No saved templates yet.</p>';}
 document.addEventListener('DOMContentLoaded',abRenderMessageTemplates);const abOldRenderSettings=window.renderSettings;if(typeof abOldRenderSettings==='function'){window.renderSettings=function(v){abOldRenderSettings(v);abRenderMessageTemplates();};}
 </script>
-<!-- AIRBANPLUS Manager v1.5.20: icon-only invoice and receipt detail menus; prior v1.5.19 behavior retained. -->\n
+<!-- AIRBANPLUS Manager v1.5.54: overflow menus toggle closed on repeat tap and close on outside tap or scrolling; prior features retained. -->\n
 <style id="ab-share-compact-icons-v1517">
 #abDocumentShareLayer [data-share-channel]{min-height:42px;padding:7px 8px;display:flex;align-items:center;justify-content:center;gap:0;border-radius:11px;font-size:0;line-height:1;}
 #abDocumentShareLayer [data-share-channel] i{font-size:21px;line-height:1;}
@@ -3284,6 +3595,22 @@ document.addEventListener('DOMContentLoaded',abRenderMessageTemplates);const abO
 #abDocumentShareLayer #abSharePdfCard{padding:9px 11px!important;border-radius:12px!important;}
 #abDocumentShareLayer #abSharePdfCard .btn{min-height:34px;padding:6px 10px;font-size:12px;}
 #abDocumentShareLayer [data-share-channel]:focus-visible{outline:2px solid var(--accent,#263b60);outline-offset:2px;}
+
+/* v1.5.54 — overflow menu toggle and dismiss behaviour */
+.ab-menu-card{position:relative;display:flex;align-items:center;gap:0;padding-right:42px;}
+.ab-menu-card .ab-record-open{display:flex;align-items:center;gap:12px;flex:1;min-width:0;width:100%;border:0;background:transparent;color:inherit;text-align:left;padding:0;cursor:pointer;}
+.ab-menu-card .ab-record-open .compact-record-main{flex:1;min-width:0;}
+.ab-menu-card .ab-overflow-wrap{position:absolute;right:7px;top:50%;transform:translateY(-50%);}
+.ab-overflow-wrap{position:relative;display:inline-flex;flex:none;}
+.ab-overflow-trigger{width:34px;height:36px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-size:24px;line-height:1;display:grid;place-items:center;cursor:pointer;}
+.ab-overflow-trigger:active,.ab-overflow-trigger:focus-visible{background:var(--bg);outline:2px solid var(--accent);outline-offset:1px;}
+.ab-overflow-menu{display:none;position:absolute;z-index:80;right:0;top:calc(100% + 3px);min-width:174px;padding:5px;background:var(--panel,var(--surface));border:1px solid var(--line);border-radius:13px;box-shadow:0 12px 32px #0002;}
+.ab-overflow-menu.open{display:grid;gap:2px;}
+.ab-overflow-menu.ab-overflow-menu-portal{position:fixed!important;z-index:100000!important;right:auto!important;top:auto;left:0;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);overflow-y:auto;}
+.ab-overflow-menu button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;color:var(--text);text-align:left;padding:10px 11px;border-radius:9px;font:inherit;font-size:13px;cursor:pointer;}
+.ab-overflow-menu button:hover{background:var(--bg);}
+.ab-overflow-menu button.menu-delete{color:#c04444;}
+.ab-menu-card .compact-record-end{display:flex;align-items:center;gap:8px;}
 </style>
-<!-- AIRBANPLUS Manager v1.5.20: icon-only invoice and receipt detail menus; prior v1.5.19 behavior retained. -->
+<!-- AIRBANPLUS Manager v1.5.54: overflow menus toggle closed on repeat tap and close on outside tap or scrolling; prior features retained. -->
 </body></html>
