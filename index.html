@@ -1127,6 +1127,25 @@ body[data-theme="olive"] #bottomNav .bn-icon{color:inherit!important}
 @media(max-width:720px){#sidebar{transition:transform .24s cubic-bezier(.2,.7,.25,1)}#sidebar #nav>button.active:after{right:-10px}}
 @media(prefers-reduced-motion:reduce){#sidebar,#sidebar #nav>button,#sidebar #nav>button:before{transition:none!important}}
 </style>
+
+<style id="ab-dashboard-recent-activity-v1560">
+.ab-recent-activity{position:relative;display:block;overflow:hidden;width:100%;margin:0 0 13px;padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);white-space:nowrap;touch-action:pan-y;}
+.ab-recent-activity-track{display:flex;width:max-content;align-items:center;gap:0;will-change:transform;animation-name:abRecentActivityTravel;animation-timing-function:linear;animation-iteration-count:infinite;animation-duration:30s;}
+.ab-recent-activity-group{display:flex;flex:0 0 auto;align-items:center;gap:17px;padding-right:17px;}
+.ab-recent-activity-item{display:inline-block;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.01em;}
+.ab-recent-activity-separator{color:var(--accent,var(--green));font-size:14px;font-weight:800;}
+@keyframes abRecentActivityTravel{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ab-recent-activity-track{animation:none!important;transform:none!important;will-change:auto}.ab-recent-activity-group[aria-hidden="true"]{display:none}}
+</style>
+
+
+<style id="ab-dashboard-header-cleanup-v1561">
+/* Dashboard only: reclaim excess space above Business overview. */
+#view.ab-dashboard-view{padding-top:14px!important}
+#view.ab-dashboard-view .ab-dashboard{padding-top:0}
+#view.ab-dashboard-view .ab-dash-head{margin-bottom:8px;align-items:center}
+@media(max-width:720px){#view.ab-dashboard-view{padding-top:8px!important}.ab-dashboard .ab-dash-head h2{font-size:20px}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -1454,7 +1473,7 @@ function abAlarmOccurrence(ev,now=new Date()){
 }
 function abAlarmDueAt(ev){const d=new Date((ev.date||'')+'T'+(ev.time||'00:00')+':00');if(Number.isNaN(d.getTime()))return null;const lead={'At event':0,'5 minutes before':5,'15 minutes before':15,'30 minutes before':30,'1 hour before':60,'1 day before':1440}[ev.alarm||'At event']||0;d.setMinutes(d.getMinutes()-lead);return d;}
 function abAlarmKey(ev){return String(ev.date||'')+'T'+String(ev.time||'')+'|'+String(ev.alarm||'At event');}
-function abAlarmBeep(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;abAlarmAudio=abAlarmAudio||new C();if(abAlarmAudio.state==='suspended')abAlarmAudio.resume();const tone=db.settings.alarmTone||'classic',vol={low:.035,medium:.07,high:.12}[db.settings.alarmVolume||'medium']||.07;const seq=tone==='soft'?[660]:tone==='double'?[880,660]:[880,740,880];seq.forEach((hz,i)=>{const o=abAlarmAudio.createOscillator(),g=abAlarmAudio.createGain();o.type='sine';o.frequency.value=hz;g.gain.setValueAtTime(.0001,abAlarmAudio.currentTime+i*.18);g.gain.exponentialRampToValueAtTime(vol,abAlarmAudio.currentTime+i*.18+.025);g.gain.exponentialRampToValueAtTime(.0001,abAlarmAudio.currentTime+i*.18+.16);o.connect(g);g.connect(abAlarmAudio.destination);o.start(abAlarmAudio.currentTime+i*.18);o.stop(abAlarmAudio.currentTime+i*.18+.18);});}catch(e){console.warn('Reminder sound unavailable:',e);}}
+function abAlarmBeep(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;abAlarmAudio=abAlarmAudio||new C();if(abAlarmAudio.state==='suspended')abAlarmAudio.resume();const tone=db.settings.alarmTone||'classic',vol={low:.12,medium:.30,high:.58}[db.settings.alarmVolume||'medium']||.30;const seq=tone==='soft'?[740,660]:tone==='double'?[1046,784]:[988,784,988];seq.forEach((hz,i)=>{const o=abAlarmAudio.createOscillator(),g=abAlarmAudio.createGain();o.type='triangle';o.frequency.value=hz;g.gain.setValueAtTime(.0001,abAlarmAudio.currentTime+i*.2);g.gain.exponentialRampToValueAtTime(vol,abAlarmAudio.currentTime+i*.2+.025);g.gain.exponentialRampToValueAtTime(.0001,abAlarmAudio.currentTime+i*.2+.18);o.connect(g);g.connect(abAlarmAudio.destination);o.start(abAlarmAudio.currentTime+i*.2);o.stop(abAlarmAudio.currentTime+i*.2+.2);});}catch(e){console.warn('Reminder sound unavailable:',e);}}
 function abStartAlarm(ev,missed=false){if(abActiveAlarm)return;abActiveAlarm={id:ev.id,key:abAlarmKey(ev),missed};const overlay=document.getElementById('abAlarmOverlay');if(!overlay)return;document.getElementById('abAlarmTitle').textContent=ev.title||'Reminder';document.getElementById('abAlarmWhen').textContent=(missed?'Missed reminder · ':'Scheduled for ')+new Date(ev.date+'T'+ev.time+':00').toLocaleString();overlay.hidden=false;overlay.classList.add('ringing');abAlarmBeep();abAlarmSoundTimer=setInterval(abAlarmBeep,2600);if('Notification'in window&&Notification.permission==='granted'){try{new Notification('AIRBANPLUS · '+(ev.title||'Reminder'),{body:'Reminder scheduled for '+ev.date+' '+ev.time,tag:'ab-alarm-'+ev.id});}catch(e){}}}
 function abStopAlarm(){clearInterval(abAlarmSoundTimer);abAlarmSoundTimer=null;const overlay=document.getElementById('abAlarmOverlay');if(overlay){overlay.hidden=true;overlay.classList.remove('ringing');}abActiveAlarm=null;}
 function abDismissAlarm(){if(!abActiveAlarm)return;const ev=(db.events||[]).find(x=>x.id===abActiveAlarm.id);if(ev){ev.alarmAcknowledged=ev.alarmAcknowledged||[];ev.alarmAcknowledged.push(abActiveAlarm.key);ev.alarmAcknowledged=ev.alarmAcknowledged.slice(-40);ev.alarmSnoozeUntil=null;const repeat=ev.repeat||'Does not repeat';if(['Daily','Weekly','Monthly','Yearly'].includes(repeat)){const d=new Date(ev.date+'T12:00:00');if(repeat==='Daily')d.setDate(d.getDate()+1);else if(repeat==='Weekly')d.setDate(d.getDate()+7);else if(repeat==='Monthly')d.setMonth(d.getMonth()+1);else if(repeat==='Yearly')d.setFullYear(d.getFullYear()+1);ev.date=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');ev.alarmAcknowledged=[];}save();}abStopAlarm();}
@@ -1699,6 +1718,40 @@ function abAnimateDashboard(){
   requestAnimationFrame(()=>{circle.style.transition='stroke-dashoffset 1.8s cubic-bezier(.2,.7,.25,1)';circle.style.strokeDashoffset=offset;});
  });
 }
+function abRecentActivityLabel(entry){
+ const entity=String(entry.entity||''),action=String(entry.action||'Updated'),row=(db[entity]||[]).find(x=>x.id===entry.entityId)||{};
+ const clean=value=>String(value||'').replace(/(?:GH\s*₵|GH₵|GHS|₵|\$|€|£)\s*[\d,]+(?:\.\d{1,2})?/gi,'').replace(/[\s·,;:–-]+$/,'').replace(/\s{2,}/g,' ').trim();
+ const person=clean(entity==='orders'?orderCustomer(row):(row.customerName||row.name||row.person||''));
+ if(entity==='orders')return action==='Created'?`Order received${person?' · '+person:''}`:action==='Deleted'?`Order removed${person?' · '+person:''}`:`Order updated${person?' · '+person:''}`;
+ if(entity==='tasks'||entity==='jobcards'){
+  const title=clean(row.jobTitle||row.title||row.name||entry.summary||'');
+  const worker=clean(row.workerName||row.assignedTo||(row.workerId?workerName(row.workerId):''));
+  if(action==='Updated'&&/completed|finished|done/i.test(String(row.status||'')))return `${worker||'Production'} finished ${title.replace(/^.*?(?:task|job card)\s+/i,'')||'a task'}`;
+  return `${action==='Created'?'Work assigned':action==='Deleted'?'Work removed':'Work updated'}${title?' · '+title:''}${worker?' · '+worker:''}`;
+ }
+ const names={customers:'Customer',transactions:'Payment',receipts:'Payment',inventory:'Inventory',suppliers:'Supplier',designs:'Catalog design',team:'Team member',deliveries:'Delivery',documents:'Document',invoices:'Invoice',events:'Calendar event',shopping:'Shopping item',products:'Shop product',sales:'Shop sale',notes:'Business note'};
+ const label=names[entity]||entry.entityLabel||'Business record';
+ if(['transactions','receipts'].includes(entity))return action==='Deleted'?'Payment entry removed':'Payment recorded';
+ return `${label} ${action.toLowerCase()}${person?' · '+person:''}`;
+}
+function abRecentActivityMarkup(){
+ const entries=(Array.isArray(db.auditLog)?db.auditLog:[]).slice().sort((a,b)=>String(b.at||'').localeCompare(String(a.at||''))).slice(0,8).map(abRecentActivityLabel).filter(Boolean);
+ if(!entries.length)return '';
+ const content=entries.map(x=>`<span class="ab-recent-activity-item">${esc(x)}</span>`).join('<span class="ab-recent-activity-separator" aria-hidden="true">·</span>');
+ return `<div class="ab-recent-activity" id="abRecentActivity" aria-label="Recent business activity"><div class="ab-recent-activity-track"><div class="ab-recent-activity-group">${content}</div><div class="ab-recent-activity-group" aria-hidden="true">${content}</div></div></div>`;
+}
+function abInitRecentActivityTicker(){
+ const strip=document.getElementById('abRecentActivity');if(!strip)return;
+ const track=strip.querySelector('.ab-recent-activity-track'),group=strip.querySelector('.ab-recent-activity-group');if(!track||!group)return;
+ const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const update=()=>{if(page!=='dashboard'||document.hidden||reduced||strip.dataset.paused==='true'){track.style.animationPlayState='paused';return;}const width=group.getBoundingClientRect().width;if(width>0){track.style.animationDuration=(width/40)+'s';track.style.animationPlayState='running';}};
+ strip.addEventListener('pointerdown',()=>{strip.dataset.paused='true';track.style.animationPlayState='paused';},{passive:true});
+ const resume=()=>{if(strip.dataset.paused!=='true')return;strip.dataset.paused='false';update();};
+ strip.addEventListener('pointerup',resume,{passive:true});strip.addEventListener('pointercancel',resume,{passive:true});strip.addEventListener('lostpointercapture',resume,{passive:true});
+ if(!window.__abRecentActivityVisibilityBound){document.addEventListener('visibilitychange',()=>{document.querySelectorAll('#abRecentActivity .ab-recent-activity-track').forEach(t=>{if(document.hidden)t.style.animationPlayState='paused';else if(page==='dashboard'){const el=t.closest('#abRecentActivity');if(el){const g=el.querySelector('.ab-recent-activity-group');const w=g?.getBoundingClientRect().width||0;if(w)t.style.animationDuration=(w/40)+'s';t.style.animationPlayState=el.dataset.paused==='true'?'paused':'running';}}});});window.__abRecentActivityVisibilityBound=true;}
+ update();
+}
+
 function renderOwnerDashboard(v){
  const dashboardRefresh=window.__abDashboardHasRendered===true;
  v.classList.toggle('ab-dashboard-refresh',dashboardRefresh);
@@ -1752,7 +1805,7 @@ function renderOwnerDashboard(v){
  const reminderCount=activeTasks.length;
  const layout=['connected','rect','row','soft','list'].includes(db.settings.dashboardLayout)?db.settings.dashboardLayout:'soft';
  const kpis=[{icon:'▣',label:'Total Orders',value:db.orders.length.toLocaleString('en-GH'),note:'All recorded orders'},{icon:'₵',label:'Total Sales',value:esc(displayMoney(income)),note:'Recorded income'},{icon:'↗',label:'Profit',value:esc(displayMoney(net)),note:'Income less expenses'},{icon:'▰',label:'Expenses',value:esc(displayMoney(expense)),note:'Recorded expenses'}];
- const hero=`<section class="ab-dashboard"><div class="ab-dash-head"><div><h2>Business overview</h2><p>${privacy?'Visual summary · financial amounts hidden':'Financial figures visible'}</p></div><span class="mini">${esc(modeInfo[mode][0])}</span></div>${dashboardKpiMarkup(layout,kpis)}<div class="ab-support"><div class="ab-support-item"><span class="ab-support-icon">♙</span><div><small>Customers</small><b>${db.customers.length}</b></div></div><div class="ab-support-item"><span class="ab-support-icon">▦</span><div><small>Low stock</small><b>${low.length} ${low.length===1?'item':'items'}</b></div></div><div class="ab-support-item"><span class="ab-support-icon">◷</span><div><small>Upcoming</small><b>${upcoming.length} ${upcoming.length===1?'event':'events'}</b></div></div><div class="ab-support-item"><span class="ab-support-icon">♧</span><div><small>Reminders</small><b>${reminderCount} ${reminderCount===1?'task':'tasks'}</b></div></div></div></section>`;
+ const hero=`<section class="ab-dashboard"><div class="ab-dash-head"><h2>Business overview</h2></div>${abRecentActivityMarkup()}${dashboardKpiMarkup(layout,kpis)}<div class="ab-support"><div class="ab-support-item"><span class="ab-support-icon">♙</span><div><small>Customers</small><b>${db.customers.length}</b></div></div><div class="ab-support-item"><span class="ab-support-icon">▦</span><div><small>Low stock</small><b>${low.length} ${low.length===1?'item':'items'}</b></div></div><div class="ab-support-item"><span class="ab-support-icon">◷</span><div><small>Upcoming</small><b>${upcoming.length} ${upcoming.length===1?'event':'events'}</b></div></div><div class="ab-support-item"><span class="ab-support-icon">♧</span><div><small>Reminders</small><b>${reminderCount} ${reminderCount===1?'task':'tasks'}</b></div></div></div></section>`;
  const overdueTasks=activeTasks.filter(t=>t.due&&String(t.due).slice(0,10)<today);
  const attentionItems=[];
  if(dueOrders.length)attentionItems.push(`<button type="button" class="dash-attention-row" onclick="go('orders')"><span><strong>Orders due or overdue</strong><small>${dueOrders.length} active order${dueOrders.length===1?'':'s'} need delivery follow-up</small></span><b>${dueOrders.length}</b></button>`);
@@ -1761,7 +1814,7 @@ function renderOwnerDashboard(v){
  const attention=`<section class="panel dash-needs-attention"><div class="panelhead"><div><h3>Needs Attention</h3><p class="mini">Items that may need your intervention</p></div><span class="mini">${attentionItems.length?`${attentionItems.length} alert type${attentionItems.length===1?'':'s'}`:'All clear'}</span></div>${attentionItems.join('')||'<div class="empty">Nothing needs your attention right now. New alerts will appear here when orders, tasks or stock need follow-up.</div>'}</section>`;
  const controlTitle=mode==='Operational'?'Operational Control':modeInfo[mode][0];
  v.innerHTML=`${hero}${safeDashboardSection(renderDashboardOrderActivity,'Order Volume Trend')}${safeDashboardSection(renderLiveOrderPipeline,'Order Summary')}${safeDashboardSection(()=>renderDashboardVisuals(privacy),'Financial performance')}${safeDashboardSection(renderOrderAnalyticsPreview,'Production summary')}${attention}${dashboardInfoTabs(mode)}<section class="dashboard-control-section"><div class="panelhead"><div><h3>${controlTitle}</h3><p class="mini">${esc(modeInfo[mode][2])}</p></div></div>${body}</section>`;
- requestAnimationFrame(abAnimateDashboard);
+ requestAnimationFrame(()=>{abInitRecentActivityTicker();abAnimateDashboard();});
 }
 
 function compactCard(type,id,title,subtitle,amount,meta,searchText){
@@ -3631,7 +3684,7 @@ document.addEventListener('DOMContentLoaded',abRenderMessageTemplates);const abO
 
 
 
-<style id="ab-longpress-sort-v1558">
+<style id="ab-longpress-sort-v1559">
 [data-ab-sort-key] [data-ab-sort-id]{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .18s ease,opacity .18s ease,box-shadow .18s ease;}
 [data-ab-sort-id].ab-sort-placeholder{visibility:hidden!important;}
 .ab-sort-floater{position:fixed!important;z-index:100000!important;pointer-events:none!important;margin:0!important;opacity:1!important;transform:scale(1.035)!important;box-shadow:0 18px 42px rgba(0,0,0,.25)!important;border:1px solid var(--accent,var(--green))!important;border-radius:14px!important;transition:none!important;will-change:left,top;}
@@ -3639,7 +3692,7 @@ document.addEventListener('DOMContentLoaded',abRenderMessageTemplates);const abO
 [data-ab-sort-key] [data-ab-sort-id].ab-sort-target{transform:translateY(2px);}
 @media(prefers-reduced-motion:reduce){[data-ab-sort-key] [data-ab-sort-id]{transition:none!important;}}
 </style>
-<script id="ab-longpress-sort-v1558">
+<script id="ab-longpress-sort-v1559">
 (()=>{
  const STORE_KEY='airbanplus.personalSort.v1';let pending=null,holdTimer=null,dragging=null,suppressClickUntil=0,autoFrame=0;
  const read=()=>{try{return JSON.parse(localStorage.getItem(STORE_KEY)||'{}')||{};}catch(e){return {};}};
@@ -3661,5 +3714,5 @@ document.addEventListener('DOMContentLoaded',abRenderMessageTemplates);const abO
  document.addEventListener('click',e=>{if(Date.now()<suppressClickUntil){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();}},true);
 })();
 </script>
-<!-- AIRBANPLUS Manager v1.5.58: floating long-press sorting with edge auto-scroll for Orders, Shop and Catalog. -->
+<!-- AIRBANPLUS Manager v1.5.61: dashboard header cleanup and compact top spacing. -->
 </body></html>
